@@ -1,16 +1,15 @@
 {
     "channel":  "dev",
     "packageName":  "com.naitan.explorer.debug",
-    "versionCode":  6,
-    "versionName":  "1.2.1-dev.1",
+    "versionCode":  7,
+    "versionName":  "1.2.1-dev.2",
     "minAndroidSdk":  30,
-    "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/dev-v1.2.1-1/naitan-explorer-dev-1.2.1-dev.1.apk",
-    "apkSizeBytes":  109839644,
-    "sha256":  "e4dd095ae40e46500ac49abfadd3da0cc225c7c62f379fb1f403af95cc8c6b67",
+    "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/dev-v1.2.1-2/naitan-explorer-dev-1.2.1-dev.2.apk",
+    "apkSizeBytes":  110990182,
+    "sha256":  "2fc7231decc6121888f71420c0e2cee930ae70f3af8052e7cad8c3f61951ae8a",
     "publishedAt":  "2026-11-27",
     "changelog":  [
-                      "Tela inicial, biblioteca, leitor de PDF e detalhes da galeria com carregamento suave em todos os temas",
-                      "Tela de Configurações totalmente reorganizada por grupos, mais clara, confortável de tocar e com descrições simples",
-                      "Guia de bateria exibido apenas em aparelhos compatíveis (Xiaomi, Poco e Redmi)"
+                      "Cores do código agora aparecem quase instantaneamente ao abrir arquivos grandes no editor e no Cofre",
+                      "Mais estabilidade e fluidez ao abrir arquivos grandes de HTML, JavaScript, PHP e outras linguagens"
                   ]
 }
