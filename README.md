@@ -4,5 +4,5 @@ Repositório público dedicado exclusivamente aos manifestos de atualização e 
 
 ## Estrutura por canal
 
+- **elease/** — Canal oficial de produção (com.naitan.explorer): [release/update.json](release/update.json)
 - **dev/** — Canal de testes internos (com.naitan.explorer.debug): [dev/update-dev.json](dev/update-dev.json)
-- **elease/** — Canal oficial de produção (com.naitan.explorer) *(será publicado após validação do canal Dev)*
