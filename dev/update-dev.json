@@ -1,0 +1,15 @@
+{
+    "channel":  "dev",
+    "packageName":  "com.naitan.explorer.debug",
+    "versionCode":  3,
+    "versionName":  "1.0.2",
+    "minAndroidSdk":  30,
+    "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/dev-v1.0.2-1/naitan-explorer-dev-1.0.2.apk",
+    "apkSizeBytes":  112739030,
+    "sha256":  "00eabeccb221535197f8d2fe556383ebf5377f4b44346fd60b5340b68ccce158",
+    "publishedAt":  "2026-11-27",
+    "changelog":  [
+                      "Canal Dev inicial configurado em naitangs/Naitan-Explorer (pasta dev/)",
+                      "Verificador de atualizações in-app com validação SHA-256, pacote e versionCode"
+                  ]
+}
