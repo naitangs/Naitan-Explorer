@@ -1,16 +1,16 @@
 {
-    "channel":  "dev",
-    "packageName":  "com.naitan.explorer.debug",
-    "versionCode":  5,
-    "versionName":  "1.2.0",
-    "minAndroidSdk":  30,
-    "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/dev-v1.2.0-1/naitan-explorer-dev-1.2.0.apk",
-    "apkSizeBytes":  109757728,
-    "sha256":  "ca4022e333edebecd6546a12f4994dfa49df9fa4ec89b1646e2c643a1a7bb95c",
-    "publishedAt":  "2026-11-27",
-    "changelog":  [
-                      "Build Dev v1.2.0 (código 5) com verificação silenciosa ao abrir e popup automático",
-                      "Limpeza automática do APK baixado no cache após atualizar, cancelar ou fechar",
-                      "Todas as melhorias dos Pacotes A, B, C e refinamentos da PARADA 1"
-                  ]
+  "channel": "dev",
+  "packageName": "com.naitan.explorer.debug",
+  "versionCode": 5,
+  "versionName": "1.2.0",
+  "minAndroidSdk": 30,
+  "apkUrl": "https://github.com/naitangs/Naitan-Explorer/releases/download/dev-v1.2.0-1/naitan-explorer-dev-1.2.0.apk",
+  "apkSizeBytes": 109757728,
+  "sha256": "ca4022e333edebecd6546a12f4994dfa49df9fa4ec89b1646e2c643a1a7bb95c",
+  "publishedAt": "2026-11-27",
+  "changelog": [
+    "Verificação silenciosa automática ao abrir o aplicativo, exibindo aviso somente quando houver uma nova versão",
+    "Exclusão automática do arquivo instalador após atualizar para não acumular espaço no aparelho",
+    "Novo Cofre com biometria, tela Salvar no Naitan, Arquivos de apps, busca com filtros, renomear em lote e carregamento mais suave"
+  ]
 }

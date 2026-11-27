@@ -1,18 +1,19 @@
 {
-    "channel":  "release",
-    "packageName":  "com.naitan.explorer",
-    "versionCode":  5,
-    "versionName":  "1.2.0",
-    "minAndroidSdk":  30,
-    "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/v1.2.0/naitan-explorer-1.2.0.apk",
-    "apkSizeBytes":  11222413,
-    "sha256":  "205be0738696d8db5bb71ba1d1c25c668f2692468c0c896671e2c95365a9196f",
-    "publishedAt":  "2026-11-27",
-    "changelog":  [
-                      "Cofre com biometria e criptografia AES-256-GCM por blocos, visualizadores internos e botão direto Restaurar",
-                      "Tela dedicada Salvar no Naitan ao receber arquivos de outros apps",
-                      "Arquivos de apps (Android/media), Compartilhar em todos os visualizadores, Filtro por tipo, Busca avançada e Renomear em lote",
-                      "Limpeza automática configurável da Lixeira e Loading skeleton nos 3 temas (Claro, Noturno profundo e Grafite)",
-                      "Atualizador oficial via GitHub Releases com verificação silenciosa ao abrir, validação SHA-256 e limpeza automática do APK baixado"
-                  ]
+  "channel": "release",
+  "packageName": "com.naitan.explorer",
+  "versionCode": 5,
+  "versionName": "1.2.0",
+  "minAndroidSdk": 30,
+  "apkUrl": "https://github.com/naitangs/Naitan-Explorer/releases/download/v1.2.0/naitan-explorer-1.2.0.apk",
+  "apkSizeBytes": 11222413,
+  "sha256": "205be0738696d8db5bb71ba1d1c25c668f2692468c0c896671e2c95365a9196f",
+  "publishedAt": "2026-11-27",
+  "changelog": [
+    "Novo Cofre protegido por digital, PIN ou senha do aparelho para guardar seus arquivos e pastas privadas",
+    "Nova tela Salvar no Naitan para escolher facilmente em qual pasta guardar arquivos recebidos de outros aplicativos",
+    "Nova seção Arquivos de apps para encontrar mídias de mensageiros e outros aplicativos em um só lugar",
+    "Agora é possível compartilhar arquivos direto de qualquer visualizador, filtrar por tipo, fazer busca com filtros e renomear vários arquivos de uma vez",
+    "Limpeza automática opcional da Lixeira e telas de carregamento mais suaves em todos os temas",
+    "Aviso automático dentro do app sempre que houver uma nova versão disponível, com remoção automática do instalador após atualizar"
+  ]
 }
