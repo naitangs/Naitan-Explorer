@@ -1,19 +1,16 @@
 {
-  "channel": "release",
-  "packageName": "com.naitan.explorer",
-  "versionCode": 5,
-  "versionName": "1.2.0",
-  "minAndroidSdk": 30,
-  "apkUrl": "https://github.com/naitangs/Naitan-Explorer/releases/download/v1.2.0/naitan-explorer-1.2.0.apk",
-  "apkSizeBytes": 11222413,
-  "sha256": "205be0738696d8db5bb71ba1d1c25c668f2692468c0c896671e2c95365a9196f",
-  "publishedAt": "2026-11-27",
-  "changelog": [
-    "Novo Cofre protegido por digital, PIN ou senha do aparelho para guardar seus arquivos e pastas privadas",
-    "Nova tela Salvar no Naitan para escolher facilmente em qual pasta guardar arquivos recebidos de outros aplicativos",
-    "Nova seção Arquivos de apps para encontrar mídias de mensageiros e outros aplicativos em um só lugar",
-    "Agora é possível compartilhar arquivos direto de qualquer visualizador, filtrar por tipo, fazer busca com filtros e renomear vários arquivos de uma vez",
-    "Limpeza automática opcional da Lixeira e telas de carregamento mais suaves em todos os temas",
-    "Aviso automático dentro do app sempre que houver uma nova versão disponível, com remoção automática do instalador após atualizar"
-  ]
+    "channel":  "release",
+    "packageName":  "com.naitan.explorer",
+    "versionCode":  7,
+    "versionName":  "1.2.1",
+    "minAndroidSdk":  30,
+    "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/v1.2.1/naitan-explorer-1.2.1.apk",
+    "apkSizeBytes":  11238585,
+    "sha256":  "e117b04c86d9c3c1eeba0014c7d17e00be518c794c04b04f7ce3e25ae509cec8",
+    "publishedAt":  "2026-11-27",
+    "changelog":  [
+                      "Carregamento suave em todo o aplicativo, incluindo tela inicial, biblioteca de arquivos, leitor de PDF e detalhes das fotos",
+                      "Tela de Configurações totalmente reorganizada por grupos, mais fácil de ler, com botões mais confortáveis e descrições simples",
+                      "Cores do código agora aparecem quase instantaneamente ao abrir arquivos grandes no editor e no Cofre, com mais fluidez e estabilidade"
+                  ]
 }
