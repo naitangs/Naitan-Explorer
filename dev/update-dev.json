@@ -1,15 +1,14 @@
 {
     "channel":  "dev",
-    "packageName":  "com.naitan.explorer.debug",
-    "versionCode":  7,
-    "versionName":  "1.2.1-dev.2",
-    "minAndroidSdk":  30,
-    "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/dev-v1.2.1-2/naitan-explorer-dev-1.2.1-dev.2.apk",
-    "apkSizeBytes":  110990182,
-    "sha256":  "2fc7231decc6121888f71420c0e2cee930ae70f3af8052e7cad8c3f61951ae8a",
     "publishedAt":  "2026-11-27",
+    "versionCode":  8,
+    "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/dev-v1.2.2-1/naitan-explorer-dev-1.2.2-dev.1.apk",
+    "sizeBytes":  110295652,
+    "versionName":  "1.2.2-dev.1",
     "changelog":  [
-                      "Cores do código agora aparecem quase instantaneamente ao abrir arquivos grandes no editor e no Cofre",
-                      "Mais estabilidade e fluidez ao abrir arquivos grandes de HTML, JavaScript, PHP e outras linguagens"
-                  ]
+                      "Tela inicial mais enxuta: a secao Ferramentas agora usa grade compacta em 4 colunas, deixando a Biblioteca mais perto e se adaptando a fontes grandes.",
+                      "Analisador de armazenamento navegavel: entre nas pastas, acompanhe barras proporcionais por item, ordene a lista, envie itens para a Lixeira com Desfazer e abra arquivos diretamente.",
+                      "Visual mais limpo no Analisador, com Mapa interativo e folha de Informacoes no topo."
+                  ],
+    "sha256":  "c8356f9ca9ea366dfb7f5f2ace86c6d93792e7119d79fe100a4eda5a2d1018c4"
 }
