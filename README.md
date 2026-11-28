@@ -9,7 +9,7 @@
 ## Principais recursos
 
 ### Organização e navegação no dia a dia
-- **Tela inicial personalizável:** visualize o espaço usado no armazenamento interno e em cartões SD/pendrives, fixe seus atalhos favoritos, acesse arquivos recentes e personalize a ordem ou visibilidade das seções.
+- **Tela inicial personalizável e compacta:** visualize o espaço usado no armazenamento interno e em cartões SD/pendrives, fixe seus atalhos favoritos, acesse as ferramentas em uma grade compacta e personalizável (reordene ou oculte itens como preferir), veja arquivos recentes e organize a ordem das seções.
 - **Explorador rápido e fluido:** alterne entre visualização em **Lista** ou **Grade**, ordene por nome, data, tamanho ou tipo, filtre rapidamente por categoria (imagens, vídeos, áudios, documentos, arquivos compactados e mais) e navegue mesmo em pastas com milhares de arquivos sem travamentos.
 - **Modo Duas janelas:** abra duas pastas lado a lado para copiar ou mover arquivos com agilidade.
 - **Busca com filtros:** encontre arquivos filtrando por tipo, tamanho, período de data e pasta atual ou armazenamento inteiro.
@@ -22,10 +22,11 @@
 - **Sem anúncios e sem telemetria:** seus arquivos e preferências permanecem apenas no seu aparelho. Nenhuma informação pessoal é coletada ou enviada a terceiros.
 
 ### Integração prática com o restante do celular
+- **Abrir com o Naitan Explorer:** abra PDFs, imagens, vídeos, músicas, documentos, arquivos ZIP e códigos recebidos no WhatsApp, Gmail, Google Drive, Galeria ou outros aplicativos diretamente nos visualizadores do Naitan, mantendo o retorno imediato ao aplicativo de origem.
 - **Salvar no Naitan:** ao compartilhar fotos, documentos, arquivos ou textos a partir de outros aplicativos, escolha exatamente a pasta onde deseja salvar (inclusive criando novas pastas na hora).
 - **Arquivos de apps:** acesse de forma organizada as mídias e arquivos de aplicativos como mensageiros, com busca, filtros e opção de fixar ou ocultar pastas.
 - **Compartilhar de qualquer lugar:** compartilhe arquivos diretamente da lista, da galeria ou de dentro dos visualizadores integrados.
-- **Analisador de armazenamento e Apps instalados:** descubra rapidamente o que ocupa mais espaço no aparelho e gerencie aplicativos instalados.
+- **Analisador de armazenamento navegável e Apps instalados:** navegue pelas pastas vendo em barras proporcionais o que ocupa mais espaço, explore o mapa visual interativo, encontre os maiores arquivos e arquivos duplicados com limpeza segura pela Lixeira (com opção de desfazer) e gerencie aplicativos instalados.
 
 ### Visualizadores, editores e players integrados
 - **Galeria e imagens:** visualização fluida em tela cheia com zoom suave e detalhes da imagem.
