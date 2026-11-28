@@ -1,14 +1,14 @@
 {
     "channel":  "dev",
     "publishedAt":  "2026-11-27",
-    "versionCode":  8,
-    "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/dev-v1.2.2-1/naitan-explorer-dev-1.2.2-dev.1.apk",
-    "sizeBytes":  110295652,
-    "versionName":  "1.2.2-dev.1",
+    "versionCode":  9,
+    "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/dev-v1.2.2-2/naitan-explorer-dev-1.2.2-dev.2.apk",
+    "sizeBytes":  110772664,
+    "versionName":  "1.2.2-dev.2",
     "changelog":  [
-                      "Tela inicial mais enxuta: a secao Ferramentas agora usa grade compacta em 4 colunas, deixando a Biblioteca mais perto e se adaptando a fontes grandes.",
-                      "Analisador de armazenamento navegavel: entre nas pastas, acompanhe barras proporcionais por item, ordene a lista, envie itens para a Lixeira com Desfazer e abra arquivos diretamente.",
-                      "Visual mais limpo no Analisador, com Mapa interativo e folha de Informacoes no topo."
+                      "Abrir com o Naitan Explorer: abra PDFs, fotos, videos, musicas, arquivos ZIP e codigos direto de outros aplicativos como WhatsApp, Gmail, Drive e Galeria.",
+                      "Personalizacao propria para as Ferramentas na tela inicial: escolha a ordem e quais ferramentas exibir.",
+                      "Melhor contraste das cores no Mapa de uso do Analisador no tema escuro."
                   ],
-    "sha256":  "c8356f9ca9ea366dfb7f5f2ace86c6d93792e7119d79fe100a4eda5a2d1018c4"
+    "sha256":  "5dc4400a2530184a425556501b55d106152dc9d836050f36dfa1ecb6a05cdad7"
 }
