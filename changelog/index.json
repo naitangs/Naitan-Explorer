@@ -3,6 +3,14 @@
     "updatedAt":  "2026-11-29",
     "entries":  [
                     {
+                        "file":  "2026-11-29-v1.3.0.md",
+                        "versao":  "1.3.0",
+                        "data":  "2026-11-29",
+                        "titulo":  "Novo Player de Música com Equalizador de 10 bandas, Biblioteca 5 abas e Playlists",
+                        "resumo":  "Player de música renovado com equalizador próprio de 10 bandas, biblioteca por músicas, álbuns, artistas, pastas e playlists, fila arrastável e letras locais.",
+                        "canal":  "release"
+                    },
+                    {
                         "file":  "2026-11-29-v1.2.3.md",
                         "versao":  "1.2.3",
                         "data":  "2026-11-29",
