@@ -1,17 +1,19 @@
 {
     "channel":  "dev",
     "packageName":  "com.naitan.explorer.debug",
-    "versionCode":  13,
-    "versionName":  "1.3.0-dev.1",
+    "versionCode":  14,
+    "versionName":  "1.4.0-dev.1",
     "minAndroidSdk":  30,
-    "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/dev-v1.3.0-1/naitan-explorer-dev-1.3.0-dev.1.apk",
-    "apkSizeBytes":  114069930,
-    "sha256":  "8ec808d576806b1c958b2ffcd35cf543911468a9af8acff31932211e65d62876",
+    "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/dev-v1.4.0-1/naitan-explorer-dev-1.4.0-dev.1.apk",
+    "apkSizeBytes":  112460220,
+    "sha256":  "09a1c0d7c26f23895597b03d115dd016abfcb425bce82490482946f99b22a538",
     "publishedAt":  "2026-11-29",
     "changelog":  [
-                      "Novo Equalizador de 10 bandas integrado ao player, com 8 presets prontos, reforco de graves, pre-amplificacao e limitador contra distorcao",
-                      "Visual renovado no Tocando agora com atalhos rapidos para Fila, Letra local (.lrc), Equalizador e Timer de sono",
-                      "Nova Biblioteca de Musicas com 5 abas (Musicas, Albuns, Artistas, Pastas e Playlists) e mini-player redesenhado",
-                      "Fila de reproducao expansivel com reordenacao por arraste, deslizar para remover e opcao de salvar como playlist"
+                      "Pastas com arquivos no Analisador nao abrem mais vazias e agora exibem todos os itens corretamente",
+                      "Analisador de armazenamento com o mesmo visual limpo das pastas, sugestoes de limpeza para revisar antes de apagar e aviso discreto de pouco espaco na tela inicial",
+                      "Ao abrir a primeira foto da lista, ela agora aparece como a primeira de todas, e nao como a ultima",
+                      "Todos os videos abrem primeiro numa pre-visualizacao com varios quadros, botao de reproduzir, opcao de continuar de onde parou e botao de excluir",
+                      "Player de musica com capas em todas as musicas da lista, painel inferior que abre arrastando para cima e reordenacao facil segurando nas alcas da fila",
+                      "Tela de Propriedades reescrita em portugues simples e nova opcao de compartilhar arquivos por QR Code na mesma rede Wi-Fi"
                   ]
 }
