@@ -1,16 +1,16 @@
 {
     "channel":  "release",
     "packageName":  "com.naitan.explorer",
-    "versionCode":  11,
-    "versionName":  "1.2.2",
+    "versionCode":  12,
+    "versionName":  "1.2.3",
     "minAndroidSdk":  30,
-    "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/v1.2.2/naitan-explorer-1.2.2.apk",
-    "apkSizeBytes":  11433925,
-    "sha256":  "dada0d635b6ba06b1523ac22a9e761edb4fc8e9ae6091a43a90c45ed727536f7",
-    "publishedAt":  "2026-11-27",
+    "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/v1.2.3/naitan-explorer-1.2.3.apk",
+    "apkSizeBytes":  11499461,
+    "sha256":  "263474ba8b0abe8e4970abb75bfd7ca625aafce2b95563559ab6304cf093b046",
+    "publishedAt":  "2026-11-29",
     "changelog":  [
-                      "Ferramentas da tela inicial em grade compacta e personalizavel, com mais espaco livre e tela propria para reordenar ou ocultar itens.",
-                      "Analisador de armazenamento totalmente navegavel por pastas com barras proporcionais, Mapa interativo, Maiores arquivos, Duplicados, Lixeira com desfazer e ocultacao automatica de itens da lixeira.",
-                      "Abrir com o Naitan Explorer: abra PDFs com zoom suave e busca, imagens, videos, musicas, arquivos ZIP e codigos direto de outros aplicativos como WhatsApp, Gmail, Drive e Galeria."
+                      "Escolha da aparência nas Boas-vindas: selecione Claro, Escuro (Noturno profundo ou Noturno grafite) ou Seguir o sistema com prévia imediata logo na apresentação inicial.",
+                      "Controles de Aleatório e Repetir na notificação de música: alterne a ordem aleatória e o modo de repetição direto na notificação do sistema, sempre sincronizados com o player.",
+                      "Novo Histórico de atualizações em Configurações -\u003e Atualizações e sobre: acompanhe as novidades de cada versão em ordem da mais nova para a mais antiga, carregado direto do GitHub sem ocupar espaço extra dentro do aplicativo."
                   ]
 }

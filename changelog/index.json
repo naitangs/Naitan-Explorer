@@ -3,6 +3,14 @@
     "updatedAt":  "2026-11-29",
     "entries":  [
                     {
+                        "file":  "2026-11-29-v1.2.3.md",
+                        "versao":  "1.2.3",
+                        "data":  "2026-11-29",
+                        "titulo":  "Aparência nas Boas-vindas, controles na notificação e Histórico de atualizações",
+                        "resumo":  "Escolha o tema na apresentação inicial, controle Aleatório e Repetir na notificação de música e consulte o histórico de versões.",
+                        "canal":  "release"
+                    },
+                    {
                         "file":  "2026-11-27-v1.2.2.md",
                         "versao":  "1.2.2",
                         "data":  "2026-11-27",
