@@ -1,16 +1,17 @@
 {
     "channel":  "dev",
     "packageName":  "com.naitan.explorer.debug",
-    "versionCode":  12,
-    "versionName":  "1.2.3-dev.1",
+    "versionCode":  13,
+    "versionName":  "1.3.0-dev.1",
     "minAndroidSdk":  30,
-    "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/dev-v1.2.3-1/naitan-explorer-dev-1.2.3-dev.1.apk",
-    "apkSizeBytes":  111002044,
-    "sha256":  "6a478981d619c1414e6a05997939d483189cea255e5da68fe13a895cda87d5ee",
+    "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/dev-v1.3.0-1/naitan-explorer-dev-1.3.0-dev.1.apk",
+    "apkSizeBytes":  114069930,
+    "sha256":  "8ec808d576806b1c958b2ffcd35cf543911468a9af8acff31932211e65d62876",
     "publishedAt":  "2026-11-29",
     "changelog":  [
-                      "Escolha da aparência nas Boas-vindas: selecione Claro, Escuro (Noturno profundo ou Noturno grafite) ou Seguir o sistema com prévia imediata logo na apresentação inicial.",
-                      "Controles de Aleatório e Repetir direto na notificação de música, sempre sincronizados com o player do aplicativo.",
-                      "Novo Histórico de atualizações em Configurações -\u003e Atualizações e sobre, carregado direto do GitHub sem ocupar espaço extra dentro do aplicativo."
+                      "Novo Equalizador de 10 bandas integrado ao player, com 8 presets prontos, reforco de graves, pre-amplificacao e limitador contra distorcao",
+                      "Visual renovado no Tocando agora com atalhos rapidos para Fila, Letra local (.lrc), Equalizador e Timer de sono",
+                      "Nova Biblioteca de Musicas com 5 abas (Musicas, Albuns, Artistas, Pastas e Playlists) e mini-player redesenhado",
+                      "Fila de reproducao expansivel com reordenacao por arraste, deslizar para remover e opcao de salvar como playlist"
                   ]
 }
