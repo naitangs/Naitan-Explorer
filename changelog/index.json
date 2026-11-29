@@ -1,0 +1,54 @@
+{
+    "schemaVersion":  1,
+    "updatedAt":  "2026-11-29",
+    "entries":  [
+                    {
+                        "file":  "2026-11-27-v1.2.2.md",
+                        "versao":  "1.2.2",
+                        "data":  "2026-11-27",
+                        "titulo":  "Tela inicial mais compacta, Analisador renovado e Abrir com",
+                        "resumo":  "Ferramentas em grade personalizável, Analisador navegável e abertura de arquivos de outros aplicativos.",
+                        "canal":  "release"
+                    },
+                    {
+                        "file":  "2026-11-27-v1.2.1.md",
+                        "versao":  "1.2.1",
+                        "data":  "2026-11-27",
+                        "titulo":  "Carregamento suave, novas Configurações e cores rápidas",
+                        "resumo":  "Telas de carregamento suaves em todo o app, Configurações reorganizadas e abertura mais rápida de códigos grandes.",
+                        "canal":  "release"
+                    },
+                    {
+                        "file":  "2026-11-27-v1.2.0.md",
+                        "versao":  "1.2.0",
+                        "data":  "2026-11-27",
+                        "titulo":  "Cofre protegido, Salvar no Naitan e atualizações automáticas",
+                        "resumo":  "Novo Cofre com biometria, Arquivos de apps, Renomear em lote, filtros avançados e atualizador integrado.",
+                        "canal":  "release"
+                    },
+                    {
+                        "file":  "2026-11-26-v1.0.2.md",
+                        "versao":  "1.0.2",
+                        "data":  "2026-11-26",
+                        "titulo":  "Filtros, busca avançada, renomear em lote e Lixeira automática",
+                        "resumo":  "Compartilhamento nos visualizadores, filtros rápidos por tipo, busca detalhada e limpeza automática da Lixeira.",
+                        "canal":  "release"
+                    },
+                    {
+                        "file":  "2026-11-26-v1.0.1.md",
+                        "versao":  "1.0.1",
+                        "data":  "2026-11-26",
+                        "titulo":  "Compartilhar arquivos com outros aplicativos",
+                        "resumo":  "Envie um ou vários arquivos de uma vez direto do Explorador, Duas janelas, Biblioteca e Galeria.",
+                        "canal":  "release"
+                    },
+                    {
+                        "file":  "2026-11-26-v1.0.0.md",
+                        "versao":  "1.0.0",
+                        "data":  "2026-11-26",
+                        "titulo":  "Primeira versão oficial do Naitan Explorer",
+                        "resumo":  "Gerenciador completo de arquivos com visualizadores, editor de código, players de música e vídeo, Galeria e Acesso pela rede.",
+                        "canal":  "release"
+                    }
+                ]
+}
