@@ -1,19 +1,14 @@
 {
     "channel":  "dev",
     "packageName":  "com.naitan.explorer.debug",
-    "versionCode":  14,
-    "versionName":  "1.4.0-dev.1",
+    "versionCode":  15,
+    "versionName":  "1.4.0-dev.2",
     "minAndroidSdk":  30,
-    "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/dev-v1.4.0-1/naitan-explorer-dev-1.4.0-dev.1.apk",
+    "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/dev-v1.4.0-2/naitan-explorer-dev-1.4.0-dev.2.apk",
     "apkSizeBytes":  112460220,
-    "sha256":  "09a1c0d7c26f23895597b03d115dd016abfcb425bce82490482946f99b22a538",
+    "sha256":  "21e5582a285c8870d58b18f3a3cfb7d4de9d3d4fccc70f9cf0f44e002eb68f0d",
     "publishedAt":  "2026-11-29",
     "changelog":  [
-                      "Pastas com arquivos no Analisador nao abrem mais vazias e agora exibem todos os itens corretamente",
-                      "Analisador de armazenamento com o mesmo visual limpo das pastas, sugestoes de limpeza para revisar antes de apagar e aviso discreto de pouco espaco na tela inicial",
-                      "Ao abrir a primeira foto da lista, ela agora aparece como a primeira de todas, e nao como a ultima",
-                      "Todos os videos abrem primeiro numa pre-visualizacao com varios quadros, botao de reproduzir, opcao de continuar de onde parou e botao de excluir",
-                      "Player de musica com capas em todas as musicas da lista, painel inferior que abre arrastando para cima e reordenacao facil segurando nas alcas da fila",
-                      "Tela de Propriedades reescrita em portugues simples e nova opcao de compartilhar arquivos por QR Code na mesma rede Wi-Fi"
+                      "- A Biblioteca agora mostra todas as suas fotos, vídeos, músicas e documentos, sem travar nos primeiros 60 arquivos.\n- Ao abrir uma foto ou vídeo na Biblioteca, o contador mostra o total real de itens e você pode deslizar até o último arquivo."
                   ]
 }
