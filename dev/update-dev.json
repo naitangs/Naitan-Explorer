@@ -1,14 +1,16 @@
 {
     "channel":  "dev",
-    "publishedAt":  "2026-11-27",
-    "versionCode":  11,
-    "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/dev-v1.2.2-4/naitan-explorer-dev-1.2.2-dev.4.apk",
-    "sizeBytes":  110772664,
-    "versionName":  "1.2.2-dev.4",
+    "packageName":  "com.naitan.explorer.debug",
+    "versionCode":  12,
+    "versionName":  "1.2.3-dev.1",
+    "minAndroidSdk":  30,
+    "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/dev-v1.2.3-1/naitan-explorer-dev-1.2.3-dev.1.apk",
+    "apkSizeBytes":  111002044,
+    "sha256":  "6a478981d619c1414e6a05997939d483189cea255e5da68fe13a895cda87d5ee",
+    "publishedAt":  "2026-11-29",
     "changelog":  [
-                      "PDF aberto por outros aplicativos agora usa o visualizador completo com zoom suave, rolagem livre em qualquer direcao e busca de texto no documento.",
-                      "O Analisador de armazenamento agora oculta pastas e arquivos da lixeira do aplicativo e do sistema, mostrando apenas seus arquivos ativos.",
-                      "Mantem as melhorias anteriores de Ferramentas compactas, Analisador navegavel e Abrir com."
-                  ],
-    "sha256":  "2f0b5f7f17d46bcd17ab0e1b92b16e60404a48ee03f88027e807197db66aa502"
+                      "Escolha da aparência nas Boas-vindas: selecione Claro, Escuro (Noturno profundo ou Noturno grafite) ou Seguir o sistema com prévia imediata logo na apresentação inicial.",
+                      "Controles de Aleatório e Repetir direto na notificação de música, sempre sincronizados com o player do aplicativo.",
+                      "Novo Histórico de atualizações em Configurações -\u003e Atualizações e sobre, carregado direto do GitHub sem ocupar espaço extra dentro do aplicativo."
+                  ]
 }
