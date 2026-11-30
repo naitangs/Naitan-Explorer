@@ -3,6 +3,14 @@
     "updatedAt":  "2026-11-29",
     "entries":  [
                     {
+                        "file":  "2026-11-29-v1.4.0.md",
+                        "versao":  "1.4.0",
+                        "data":  "2026-11-29",
+                        "titulo":  "Vídeos com prévia, Biblioteca completa, Compartilhar por QR Code e Propriedades mais claras",
+                        "resumo":  "Veja uma prévia do vídeo antes de assistir, encontre todos os seus arquivos na Biblioteca, compartilhe por QR Code e entenda melhor cada arquivo.",
+                        "canal":  "release"
+                    },
+                    {
                         "file":  "2026-11-29-v1.3.0.md",
                         "versao":  "1.3.0",
                         "data":  "2026-11-29",
