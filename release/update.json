@@ -1,17 +1,23 @@
 {
     "channel":  "release",
     "packageName":  "com.naitan.explorer",
-    "versionCode":  13,
-    "versionName":  "1.3.0",
+    "versionCode":  14,
+    "versionName":  "1.4.0",
     "minAndroidSdk":  30,
-    "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/v1.3.0/naitan-explorer-1.3.0.apk",
-    "apkSizeBytes":  11679685,
-    "sha256":  "170f42d63d5802a9d9cc7385e50be584ded3332b2f8d2e910117d6e040b13beb",
+    "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/v1.4.0/naitan-explorer-1.4.0.apk",
+    "apkSizeBytes":  11810757,
+    "sha256":  "08cf8d8adae2d8e375da41c21d00fab13b8e41a485c7c8c6e23742e074fa3579",
     "publishedAt":  "2026-11-29",
     "changelog":  [
-                      "Novo Equalizador de 10 bandas integrado ao player, com 8 presets prontos, presets personalizados, reforco de graves, pre-amplificacao e limitador contra distorcao",
-                      "Nova Biblioteca de Musicas com 5 abas (Musicas, Albuns, Artistas, Pastas e Playlists), busca rapida e Favoritas",
-                      "Visual renovado no Tocando agora e no mini-player com atalhos para Fila, Letra local (.lrc), Equalizador e Timer de sono",
-                      "Fila de reproducao expansivel com reordenacao por arraste, deslizar para remover e opcao de salvar como playlist"
+                      "Agora voce ve uma previa do video em quadros antes de assistir, tambem nos videos abertos por outros aplicativos",
+                      "Em videos com 5 minutos ou mais, o app pergunta se voce quer continuar de onde parou ou recomecar",
+                      "Novo botao Lixeira na tela do video",
+                      "Novo Compartilhar por QR Code: a outra pessoa baixa o arquivo pelo Wi-Fi, sem cabo",
+                      "As Propriedades dos arquivos agora aparecem em palavras simples",
+                      "O Analisador sugere o que apagar para liberar espaco, e a tela inicial avisa quando o armazenamento esta quase cheio",
+                      "A Biblioteca agora mostra todas as suas fotos, videos, musicas e documentos, e o contador mostra o total certo",
+                      "As musicas aparecem com a capa de verdade e arrastar na fila ficou mais natural",
+                      "Pastas que apareciam vazias no Analisador agora abrem normalmente",
+                      "Videos abertos pelo explorador agora abrem direto no player"
                   ]
 }
