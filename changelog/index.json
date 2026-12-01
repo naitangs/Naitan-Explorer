@@ -3,12 +3,12 @@
     "updatedAt":  "2026-12-01",
     "entries":  [
                     {
-                        "file":  "2026-12-01-v1.5.0-em-andamento.md",
-                        "versao":  "1.5.0-em-andamento",
+                        "file":  "2026-12-01-v1.5.0.md",
+                        "versao":  "1.5.0",
                         "data":  "2026-12-01",
-                        "titulo":  "Melhorias em andamento (próxima atualização)",
-                        "resumo":  "Novidades já concluídas e em teste antes da próxima versão oficial.",
-                        "canal":  "dev"
+                        "titulo":  "Naitan Explorer 1.5.0",
+                        "resumo":  "ZIP com senha, Lixeira isolada, fila do player de música mais fluida, vídeos sem quadro anterior, compartilhamento direto de APKs e WhatsApp mais limpo.",
+                        "canal":  "release"
                     },
                     {
                         "file":  "2026-11-29-v1.4.0.md",
