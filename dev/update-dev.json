@@ -1,14 +1,14 @@
 {
     "channel":  "dev",
     "packageName":  "com.naitan.explorer.debug",
-    "versionCode":  17,
-    "versionName":  "1.5.0-dev.1",
+    "versionCode":  18,
+    "versionName":  "1.5.0-dev.2",
     "minAndroidSdk":  30,
-    "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/dev-v1.5.0-1/naitan-explorer-dev-1.5.0-dev.1.apk",
-    "apkSizeBytes":  112805145,
-    "sha256":  "269c02f45a3cc0c62aa42fdb00b390a7f7618cc72ca22aa8291d84f34b8d5750",
+    "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/dev-v1.5.0-2/naitan-explorer-dev-1.5.0-dev.2.apk",
+    "apkSizeBytes":  112854297,
+    "sha256":  "fbf8e713e8a199ad65e24ee45a3e675c2f41ed56bbe79515209119dadcde352f",
     "publishedAt":  "2026-12-01",
     "changelog":  [
-                      "- ZIP com senha: agora fica mais claro colocar senha ao criar um arquivo ZIP (com botão de olho para ver ou esconder a senha) e abrir ou extrair arquivos protegidos.\n- Lixeira isolada: a pasta da Lixeira saiu da raiz do aparelho para uma pasta separada, evitando aparecer em outros aplicativos quando pastas ocultas estão visíveis.\n- Arquivos de apps mais completos: a tela inicial continua separada por aplicativo e, ao abrir um app, você vê todos os arquivos dele com filtros por tipo e ordenação.\n- Fila do player de música mais fluida: a barra inferior da fila agora sobe e desce em um movimento contínuo, sem engasgos no áudio ao mudar a ordem das músicas e mostrando exatamente a próxima faixa que vai tocar.\n- Propriedades da música no player: o diagnóstico do player agora mostra primeiro as informações principais da música em linguagem simples (nome, artista, álbum, formato, tamanho e qualidade) e deixa os dados técnicos recolhidos.\n- Vídeos abrem em prévia parada: ao tocar em um vídeo na Galeria, nos arquivos ou vindo de outro app, ele abre primeiro com a capa e os controles na tela (deslize lateral, lixeira e continuar onde parou ou começar do início) antes de tocar.\n- Compartilhar APK direto e nova pasta de backup: nos Apps instalados, você pode compartilhar qualquer aplicativo direto pelo botão de compartilhar sem salvar backup no aparelho; backups salvos agora vão por padrão para Backup/NAITAN_APPS.\n- QR Code direto na mesma rede Wi-Fi: ao compartilhar um arquivo por QR Code, o app avisa sobre a necessidade de estar no mesmo Wi-Fi, cria o link direto automaticamente em segundo plano e encerra o envio quando o download termina ou a janela fecha.\n- Notificações com emblema N: todas as notificações do aplicativo agora mostram o ícone com a letra N na barra de status."
+                      "- Vídeos sem imagem do vídeo anterior: corrigido o player de vídeo para nunca mostrar um quadro do vídeo anterior antes de começar o vídeo escolhido ou ao passar para o próximo.\n- Botão Voltar no player de música: ao arrastar o mini-player para cima e apertar Voltar, o player agora recolhe de volta para o mini-player na tela atual sem fechar as telas de trás.\n- Biblioteca sem piscar categoria anterior: ao sair de uma categoria da Biblioteca e abrir outra, a tela mostra o carregamento limpo da nova categoria sem exibir arquivos da anterior.\n- Compartilhar vários APKs de uma vez: na lista de Apps instalados, você pode selecionar vários aplicativos e tocando em Compartilhar envia todos de uma só vez, sem criar backups extras no aparelho.\n- Pasta do WhatsApp mais limpa em Arquivos de apps: ao abrir o WhatsApp em Arquivos de apps, aparecem apenas as mídias úteis (imagens, vídeos, documentos e áudios), sem backups internos nem figurinhas."
                   ]
 }
