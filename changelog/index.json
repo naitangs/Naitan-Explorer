@@ -1,7 +1,15 @@
 {
     "schemaVersion":  1,
-    "updatedAt":  "2026-11-29",
+    "updatedAt":  "2026-12-01",
     "entries":  [
+                    {
+                        "file":  "2026-12-01-v1.5.0-em-andamento.md",
+                        "versao":  "1.5.0-em-andamento",
+                        "data":  "2026-12-01",
+                        "titulo":  "Melhorias em andamento (próxima atualização)",
+                        "resumo":  "Novidades já concluídas e em teste antes da próxima versão oficial.",
+                        "canal":  "dev"
+                    },
                     {
                         "file":  "2026-11-29-v1.4.0.md",
                         "versao":  "1.4.0",
