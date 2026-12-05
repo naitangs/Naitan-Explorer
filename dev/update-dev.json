@@ -1,14 +1,17 @@
 {
     "channel":  "dev",
     "packageName":  "com.naitan.explorer.debug",
-    "versionCode":  18,
-    "versionName":  "1.5.0-dev.2",
+    "versionCode":  20,
+    "versionName":  "1.6.0-dev.1",
     "minAndroidSdk":  30,
-    "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/dev-v1.5.0-2/naitan-explorer-dev-1.5.0-dev.2.apk",
-    "apkSizeBytes":  112854297,
-    "sha256":  "fbf8e713e8a199ad65e24ee45a3e675c2f41ed56bbe79515209119dadcde352f",
-    "publishedAt":  "2026-12-01",
+    "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/dev-v1.6.0-1/naitan-explorer-dev-1.6.0-dev.1.apk",
+    "apkSizeBytes":  114356456,
+    "sha256":  "49f0953612d53425597be912514d3495addd4dae91f2a10bf07998839eb3d655",
+    "publishedAt":  "2026-12-04",
     "changelog":  [
-                      "- Vídeos sem imagem do vídeo anterior: corrigido o player de vídeo para nunca mostrar um quadro do vídeo anterior antes de começar o vídeo escolhido ou ao passar para o próximo.\n- Botão Voltar no player de música: ao arrastar o mini-player para cima e apertar Voltar, o player agora recolhe de volta para o mini-player na tela atual sem fechar as telas de trás.\n- Biblioteca sem piscar categoria anterior: ao sair de uma categoria da Biblioteca e abrir outra, a tela mostra o carregamento limpo da nova categoria sem exibir arquivos da anterior.\n- Compartilhar vários APKs de uma vez: na lista de Apps instalados, você pode selecionar vários aplicativos e tocando em Compartilhar envia todos de uma só vez, sem criar backups extras no aparelho.\n- Pasta do WhatsApp mais limpa em Arquivos de apps: ao abrir o WhatsApp em Arquivos de apps, aparecem apenas as mídias úteis (imagens, vídeos, documentos e áudios), sem backups internos nem figurinhas."
+                      "Música Online no Player e no Início: agora você pode alternar entre No aparelho e Online no Player de música ou abrir pelo novo atalho Música Online na tela inicial para pesquisar e ouvir músicas na hora sem precisar baixar antes.",
+                      "Playlists e Favoritas online: crie playlists, importe listas por link, marque suas favoritas e ative Ouvir offline dentro de uma playlist para salvar todas as músicas no celular.",
+                      "Passagem de músicas sem pausas: enquanto uma música toca, a próxima da fila já começa a carregar, e os arquivos temporários são apagados sozinhos cerca de 1 minuto depois de sair da faixa.",
+                      "Baixadas e escolha de pastas: músicas e playlists baixadas funcionam sem internet e aparecem no Explorador, com novas opções em Downloads e pastas para escolher onde salvar e baixar apenas no Wi-Fi."
                   ]
 }
