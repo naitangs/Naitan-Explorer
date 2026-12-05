@@ -6,8 +6,8 @@
  * Naitan YTB Engine (MIT) - Configuracao e perfis de cliente InnerTube.
  */
 var ENGINE_META = {
-  engineVersion: 2026120410,
-  engineVersionName: "1.0.1",
+  engineVersion: 2026120500,
+  engineVersionName: "1.1.0",
   bridgeApi: 1
 };
 
@@ -28,6 +28,7 @@ var SEARCH_FILTERS = {
 
 var PLAYER_CLIENTS = [
   {
+    key: "IOS_PRODUCER",
     id: "92",
     clientName: "IOS_PRODUCER",
     clientVersion: "0.147.945",
@@ -38,12 +39,46 @@ var PLAYER_CLIENTS = [
     userAgent: "com.google.ios.youtubeproducer/0.147.945 (iPhone16,2; U; CPU iOS 18_3_2 like Mac OS X;)"
   },
   {
+    key: "VISIONOS",
+    id: "101",
+    clientName: "VISIONOS",
+    clientVersion: "1.02",
+    deviceMake: "Apple",
+    deviceModel: "RealityDevice17,1",
+    osName: "visionOS",
+    osVersion: "26.5.23O471",
+    userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 15_7_3) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15"
+  },
+  {
+    key: "TVHTML5",
     id: "7",
     clientName: "TVHTML5",
     clientVersion: "7.20260707.07.00",
+    needsJs: true,
     userAgent: "Mozilla/5.0 (ChromiumStylePlatform) Cobalt/25.lts.30.1034943-gold (unlike Gecko), Unknown_TV_Unknown_0/Unknown (Unknown, Unknown)"
   },
   {
+    key: "TVHTML5_DOWNGRADED",
+    id: "7",
+    clientName: "TVHTML5",
+    clientVersion: "5.20260707",
+    needsJs: true,
+    userAgent: "Mozilla/5.0 (ChromiumStylePlatform) Cobalt/Version"
+  },
+  {
+    key: "TVHTML5_SAMSUNG",
+    id: "7",
+    clientName: "TVHTML5",
+    clientVersion: "5.20260707",
+    needsJs: true,
+    deviceMake: "Samsung",
+    deviceModel: "UKS9800",
+    osName: "Tizen",
+    osVersion: "2.4.0",
+    userAgent: "Mozilla/5.0 (SMART-TV; Linux; Tizen 2.4.0) AppleWebKit/538.1 (KHTML, like Gecko) Version/2.4.0 TV Safari/538.1"
+  },
+  {
+    key: "ANDROID",
     id: "3",
     clientName: "ANDROID",
     clientVersion: "21.26.364",
@@ -53,6 +88,7 @@ var PLAYER_CLIENTS = [
     userAgent: "com.google.android.youtube/21.26.364 (Linux; U; Android 11) gzip"
   },
   {
+    key: "IOS",
     id: "5",
     clientName: "IOS",
     clientVersion: "21.26.4",
@@ -63,6 +99,8 @@ var PLAYER_CLIENTS = [
     userAgent: "com.google.ios.youtube/21.26.4 (iPhone16,2; U; CPU iOS 18_3_2 like Mac OS X;)"
   }
 ];
+
+var RESOLVE_BUDGET_MS = 20000;
   // === 02-cipher.js ===
 /*
  * Naitan YTB Engine (MIT) - Decifragem dinamica de signatureCipher e parametro n via base.js em V8.
@@ -70,10 +108,16 @@ var PLAYER_CLIENTS = [
 var cachedPlayerJs = {
   jsUrl: "",
   sigFn: null,
-  nFn: null
+  nFn: null,
+  sts: 0,
+  at: 0,
+  error: ""
 };
 
-function nativeHttp(method, url, headers, body) {
+var PLAYER_JS_TTL_MS = 60 * 60 * 1000;
+var PLAYER_JS_RETRY_MS = 5 * 60 * 1000;
+
+function nativeRequest(method, url, headers, body) {
   var bridge = window.NaitanNativeBridge;
   if (!bridge || typeof bridge.httpRequest !== "function") {
     throw new Error("NaitanNativeBridge.httpRequest indisponivel");
@@ -84,8 +128,11 @@ function nativeHttp(method, url, headers, body) {
     headers: headers || {},
     body: body || ""
   });
-  var rawResp = bridge.httpRequest(reqJson);
-  var resp = JSON.parse(rawResp);
+  return JSON.parse(bridge.httpRequest(reqJson));
+}
+
+function nativeHttp(method, url, headers, body) {
+  var resp = nativeRequest(method, url, headers, body);
   if (!resp || !resp.ok) {
     throw new Error((resp && resp.error) ? resp.error : ("HTTP " + (resp ? resp.status : 0)));
   }
@@ -209,35 +256,47 @@ function extractNFunction(playerJs) {
 }
 
 function ensurePlayerDecoders(videoId) {
-  if (cachedPlayerJs.jsUrl && (cachedPlayerJs.sigFn || cachedPlayerJs.nFn)) {
+  var age = Date.now() - cachedPlayerJs.at;
+  if (cachedPlayerJs.error && age < PLAYER_JS_RETRY_MS) {
+    throw new Error(cachedPlayerJs.error);
+  }
+  if (!cachedPlayerJs.error && cachedPlayerJs.jsUrl && age < PLAYER_JS_TTL_MS) {
     return cachedPlayerJs;
   }
-  var watchHtml = nativeHttp(
-    "GET",
-    "https://www.youtube.com/watch?v=" + encodeURIComponent(videoId) + "&bpctr=9999999999&has_verified=1",
-    { "User-Agent": SEARCH_CLIENT.userAgent }
-  );
-  var jsMatch = watchHtml.match(/"jsUrl":"(\/s\/player\/[^"]+?\/base\.js)"/);
-  if (!jsMatch) {
-    throw new Error("Nao foi possivel localizar base.js para decifragem");
-  }
-  var jsUrl = "https://www.youtube.com" + jsMatch[1].replace(/\\\//g, "/");
-  if (cachedPlayerJs.jsUrl === jsUrl && (cachedPlayerJs.sigFn || cachedPlayerJs.nFn)) {
+  try {
+    var watchHtml = nativeHttp(
+      "GET",
+      "https://www.youtube.com/watch?v=" + encodeURIComponent(videoId) + "&bpctr=9999999999&has_verified=1",
+      { "User-Agent": SEARCH_CLIENT.userAgent }
+    );
+    var jsMatch = watchHtml.match(/"jsUrl":"([^"]+?base\.js)"/);
+    if (!jsMatch) {
+      throw new Error("Nao foi possivel localizar base.js para decifragem");
+    }
+    var jsUrl = "https://www.youtube.com" + jsMatch[1].replace(/\\\//g, "/");
+    var playerJs = nativeHttp("GET", jsUrl, { "User-Agent": SEARCH_CLIENT.userAgent });
+    var stsMatch = playerJs.match(/(?:signatureTimestamp|sts)\s*:\s*(\d{5})/);
+    cachedPlayerJs = {
+      jsUrl: jsUrl,
+      sigFn: extractSigFunction(playerJs),
+      nFn: extractNFunction(playerJs),
+      sts: stsMatch ? Number(stsMatch[1]) : 0,
+      at: Date.now(),
+      error: ""
+    };
     return cachedPlayerJs;
+  } catch (e) {
+    cachedPlayerJs = {
+      jsUrl: "", sigFn: null, nFn: null, sts: 0, at: Date.now(),
+      error: "base.js indisponivel: " + String(e && e.message ? e.message : e)
+    };
+    throw new Error(cachedPlayerJs.error);
   }
-  var playerJs = nativeHttp("GET", jsUrl, { "User-Agent": SEARCH_CLIENT.userAgent });
-  cachedPlayerJs = {
-    jsUrl: jsUrl,
-    sigFn: extractSigFunction(playerJs),
-    nFn: extractNFunction(playerJs)
-  };
-  return cachedPlayerJs;
 }
 
-function resolveFormatUrl(format, videoId) {
+function resolveFormatUrl(format, videoId, needsJs) {
   var rawUrl = format.url || "";
   var cipherStr = format.signatureCipher || format.cipher || "";
-  var decoders = null;
 
   if (!rawUrl && cipherStr) {
     var parsed = parseQueryParams(cipherStr);
@@ -246,13 +305,11 @@ function resolveFormatUrl(format, videoId) {
       throw new Error("signatureCipher sem campo url");
     }
     if (parsed.s) {
-      decoders = ensurePlayerDecoders(videoId);
+      var decoders = ensurePlayerDecoders(videoId);
       if (!decoders.sigFn) {
         throw new Error("Funcao de decifragem signatureCipher indisponivel");
       }
-      var sigParam = parsed.sp || "signature";
-      var decodedSig = decoders.sigFn(parsed.s);
-      rawUrl = setUrlParam(rawUrl, sigParam, decodedSig);
+      rawUrl = setUrlParam(rawUrl, parsed.sp || "signature", decoders.sigFn(parsed.s));
     }
   }
 
@@ -260,22 +317,29 @@ function resolveFormatUrl(format, videoId) {
     throw new Error("Formato sem URL direta nem signatureCipher");
   }
 
-  // Transformacao do parametro n apenas quando necessario (clients web/embed)
+  // Parametro n: obrigatorio em clientes que dependem do player JS.
+  // Sem a transformacao a URL falha, entao passa para o proximo cliente.
   var nVal = getUrlParam(rawUrl, "n");
-  if (nVal && cipherStr) {
-    try {
-      decoders = decoders || ensurePlayerDecoders(videoId);
-      if (decoders.nFn) {
-        var newN = decoders.nFn(nVal);
-        if (newN && typeof newN === "string") {
-          rawUrl = setUrlParam(rawUrl, "n", newN);
-        }
-      }
-    } catch (ignored) {
-      // Se nFn falhar, mantem URL original para tentar reproduzir
+  if (nVal && (needsJs || cipherStr)) {
+    var nFn = ensurePlayerDecoders(videoId).nFn;
+    var newN = nFn ? nFn(nVal) : "";
+    if (!newN || typeof newN !== "string" || newN === nVal) {
+      throw new Error("Transformacao do parametro n indisponivel");
     }
+    rawUrl = setUrlParam(rawUrl, "n", newN);
   }
   return rawUrl;
+}
+
+// Testa os 2 primeiros bytes. So rejeita em recusa explicita do servidor.
+function isStreamRejected(url, userAgent) {
+  try {
+    var resp = nativeRequest("GET", url, { "User-Agent": userAgent, "Range": "bytes=0-1" });
+    var status = Number(resp && resp.status);
+    return status === 401 || status === 403 || status === 404 || status === 410;
+  } catch (e) {
+    return false;
+  }
 }
   // === 03-parser.js ===
 /*
@@ -298,6 +362,7 @@ function textFromRuns(obj) {
 
 function upgradeThumbnail(url) {
   if (!url) return "";
+  if (url.indexOf("//") === 0) url = "https:" + url;
   if (url.indexOf("googleusercontent.com") >= 0) {
     return url.replace(/=w\d+-h\d+[^&]*/i, "=w360-h360-l90-rj");
   }
@@ -314,6 +379,10 @@ function pickThumbnail(thumbObj) {
   if (!Array.isArray(list) || list.length === 0) return "";
   var best = list[list.length - 1];
   return upgradeThumbnail(best && best.url ? best.url : "");
+}
+
+function fallbackThumbnail(videoId) {
+  return "https://i.ytimg.com/vi/" + encodeURIComponent(videoId) + "/hqdefault.jpg";
 }
 
 function parseDurationMs(label) {
@@ -427,7 +496,7 @@ function parseSearchItem(renderer, filter) {
       album: meta.album || "",
       durationLabel: meta.durationLabel || "",
       durationMs: meta.durationMs || 0,
-      thumbnailUrl: thumbUrl
+      thumbnailUrl: thumbUrl || fallbackThumbnail(videoId)
     }
   };
 }
@@ -501,7 +570,10 @@ function parseQueueResponse(data) {
     return { tracks: [] };
   }
   for (var i = 0; i < panel.contents.length; i++) {
-    var entry = panel.contents[i].playlistPanelVideoRenderer;
+    var node = panel.contents[i];
+    var wrapper = node.playlistPanelVideoWrapperRenderer;
+    if (wrapper && wrapper.primaryRenderer) node = wrapper.primaryRenderer;
+    var entry = node.playlistPanelVideoRenderer;
     if (!entry || !entry.videoId) continue;
     var title = textFromRuns(entry.title).trim();
     var bylineRuns = entry.longBylineText ? entry.longBylineText.runs : [];
@@ -515,7 +587,7 @@ function parseQueueResponse(data) {
       album: meta.album || "",
       durationLabel: lenText || meta.durationLabel || "",
       durationMs: durMs,
-      thumbnailUrl: pickThumbnail(entry.thumbnail)
+      thumbnailUrl: pickThumbnail(entry.thumbnail) || fallbackThumbnail(entry.videoId)
     });
   }
   return { tracks: tracks };
@@ -551,6 +623,9 @@ function pickBestAudioFormat(formats, qualityMode) {
     var f = formats[i];
     if (!f || (!f.url && !f.signatureCipher && !f.cipher)) continue;
     var s = scoreFormat(f, qualityMode);
+    if (s < 0 || f.drmFamilies || f.type === "FORMAT_STREAM_TYPE_OTF") continue;
+    // Faixas dubladas perdem para o audio original
+    if (f.audioTrack && f.audioTrack.audioIsDefault === false) s = s / 10;
     if (s > bestScore) {
       bestScore = s;
       best = f;
@@ -613,7 +688,7 @@ function actionSelfTest() {
     engineVersion: ENGINE_META.engineVersion,
     engineVersionName: ENGINE_META.engineVersionName,
     bridgeApi: ENGINE_META.bridgeApi,
-    supportedClients: PLAYER_CLIENTS.map(function (c) { return c.clientName; })
+    supportedClients: PLAYER_CLIENTS.map(function (c) { return c.key; })
   };
 }
 
@@ -680,75 +755,100 @@ function actionLoadQueue(params) {
   };
 }
 
+var lastGoodClient = "";
+
+function orderedClients(excluded) {
+  var list = PLAYER_CLIENTS.filter(function (c) { return excluded.indexOf(c.key) < 0; });
+  list.sort(function (x, y) {
+    return (y.key === lastGoodClient ? 1 : 0) - (x.key === lastGoodClient ? 1 : 0);
+  });
+  return list;
+}
+
+function tryClient(profile, videoId, qualityMode, probe) {
+  var body = {
+    context: buildPlayerClientContext(profile),
+    videoId: videoId,
+    contentCheckOk: true,
+    racyCheckOk: true
+  };
+  if (profile.needsJs) {
+    var sts = ensurePlayerDecoders(videoId).sts;
+    if (sts) {
+      body.playbackContext = { contentPlaybackContext: { signatureTimestamp: sts } };
+    }
+  }
+  var headers = {
+    "Content-Type": "application/json",
+    "User-Agent": profile.userAgent,
+    "Origin": "https://www.youtube.com",
+    "X-YouTube-Client-Name": profile.id,
+    "X-YouTube-Client-Version": profile.clientVersion
+  };
+  if (currentVisitorData) headers["X-Goog-Visitor-Id"] = currentVisitorData;
+
+  var data = JSON.parse(nativeHttp(
+    "POST",
+    "https://www.youtube.com/youtubei/v1/player?prettyPrint=false",
+    headers,
+    JSON.stringify(body)
+  ));
+  if (!currentVisitorData && data.responseContext && data.responseContext.visitorData) {
+    currentVisitorData = data.responseContext.visitorData;
+  }
+  var playability = data.playabilityStatus || {};
+  if (playability.status !== "OK") {
+    throw new Error((playability.status || "ERR") + " " + (playability.reason || ""));
+  }
+  if (data.videoDetails && data.videoDetails.videoId && data.videoDetails.videoId !== videoId) {
+    throw new Error("resposta de outro video");
+  }
+  var adaptive = (data.streamingData || {}).adaptiveFormats || [];
+  var chosen = pickBestAudioFormat(adaptive, qualityMode);
+  if (!chosen) throw new Error("nenhum stream de audio encontrado");
+
+  var streamUrl = resolveFormatUrl(chosen, videoId, profile.needsJs);
+  if (probe && isStreamRejected(streamUrl, profile.userAgent)) {
+    throw new Error("URL recusada pelo servidor");
+  }
+  var expSec = Number(getUrlParam(streamUrl, "expire") || 0);
+  var contentLen = Number(chosen.contentLength || getUrlParam(streamUrl, "clen") || 0);
+  return {
+    videoId: videoId,
+    streamUrl: streamUrl,
+    mimeType: String(chosen.mimeType || "audio/mp4"),
+    itag: Number(chosen.itag || 0),
+    bitrate: Number(chosen.bitrate || 0),
+    contentLength: isNaN(contentLen) ? 0 : contentLen,
+    clientUsed: profile.key,
+    headers: { "User-Agent": profile.userAgent },
+    expiresAtEpochMs: expSec > 0 ? expSec * 1000 : (Date.now() + 4 * 60 * 60 * 1000)
+  };
+}
+
 function actionResolveStream(params) {
   var videoId = String((params && params.videoId) || "").trim();
   var qualityMode = String((params && params.quality) || "HIGH").toUpperCase();
   if (!videoId) {
     return { ok: false, error: "videoId obrigatorio" };
   }
-
+  var excluded = (params && params.excludeClients) || [];
+  var probe = !(params && params.probe === false);
+  var startedAt = Date.now();
   var errors = [];
-  for (var i = 0; i < PLAYER_CLIENTS.length; i++) {
-    var profile = PLAYER_CLIENTS[i];
-    try {
-      var body = {
-        context: buildPlayerClientContext(profile),
-        videoId: videoId,
-        contentCheckOk: true,
-        racyCheckOk: true
-      };
-      var headers = {
-        "Content-Type": "application/json",
-        "User-Agent": profile.userAgent,
-        "X-YouTube-Client-Name": profile.id,
-        "X-YouTube-Client-Version": profile.clientVersion
-      };
-      if (currentVisitorData) {
-        headers["X-Goog-Visitor-Id"] = currentVisitorData;
-      }
-      var raw = nativeHttp(
-        "POST",
-        "https://www.youtube.com/youtubei/v1/player?prettyPrint=false",
-        headers,
-        JSON.stringify(body)
-      );
-      var data = JSON.parse(raw);
-      var playability = data.playabilityStatus || {};
-      if (playability.status !== "OK") {
-        errors.push(profile.clientName + ": " + (playability.status || "ERR") + " " + (playability.reason || ""));
-        continue;
-      }
-      var streamingData = data.streamingData || {};
-      var adaptive = streamingData.adaptiveFormats || [];
-      var chosen = pickBestAudioFormat(adaptive, qualityMode);
-      if (!chosen) {
-        errors.push(profile.clientName + ": nenhum stream de audio encontrado");
-        continue;
-      }
-      var streamUrl = resolveFormatUrl(chosen, videoId);
-      var expSec = Number(getUrlParam(streamUrl, "expire") || 0);
-      var expiresAtMs = expSec > 0 ? expSec * 1000 : (Date.now() + 4 * 60 * 60 * 1000);
-      var contentLen = Number(chosen.contentLength || getUrlParam(streamUrl, "clen") || 0);
+  var clients = orderedClients(excluded);
 
-      return {
-        ok: true,
-        engineVersion: ENGINE_META.engineVersion,
-        stream: {
-          videoId: videoId,
-          streamUrl: streamUrl,
-          mimeType: String(chosen.mimeType || "audio/mp4"),
-          itag: Number(chosen.itag || 0),
-          bitrate: Number(chosen.bitrate || 0),
-          contentLength: isNaN(contentLen) ? 0 : contentLen,
-          clientUsed: profile.clientName,
-          headers: {
-            "User-Agent": profile.userAgent
-          },
-          expiresAtEpochMs: expiresAtMs
-        }
-      };
+  for (var i = 0; i < clients.length; i++) {
+    if (Date.now() - startedAt > RESOLVE_BUDGET_MS) {
+      errors.push("tempo limite de resolucao excedido");
+      break;
+    }
+    try {
+      var stream = tryClient(clients[i], videoId, qualityMode, probe);
+      lastGoodClient = clients[i].key;
+      return { ok: true, engineVersion: ENGINE_META.engineVersion, stream: stream };
     } catch (e) {
-      errors.push(profile.clientName + ": " + String(e && e.message ? e.message : e));
+      errors.push(clients[i].key + ": " + String(e && e.message ? e.message : e));
     }
   }
 
