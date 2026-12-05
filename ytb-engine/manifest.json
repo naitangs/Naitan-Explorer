@@ -1,0 +1,10 @@
+{
+  "engineVersion": 2026120410,
+  "engineVersionName": "1.0.1",
+  "minBridgeApi": 1,
+  "bundleUrl": "https://raw.githubusercontent.com/naitangs/Naitan-Explorer/main/ytb-engine/ytb-engine.bundle.js",
+  "sha256": "55cf7eaa31cf6cb9236d47d6300d0e3fecc0e062aad5a8ffd501f6e1a81bdd49",
+  "sizeBytes": 25743,
+  "publishedAtUtc": "2026-12-04T23:13:18Z",
+  "notes": "Motor inicial de música online"
+}
