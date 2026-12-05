@@ -1,10 +1,10 @@
 {
-  "engineVersion": 2026120410,
-  "engineVersionName": "1.0.1",
+  "engineVersion": 2026120500,
+  "engineVersionName": "1.1.0",
   "minBridgeApi": 1,
   "bundleUrl": "https://raw.githubusercontent.com/naitangs/Naitan-Explorer/main/ytb-engine/ytb-engine.bundle.js",
-  "sha256": "55cf7eaa31cf6cb9236d47d6300d0e3fecc0e062aad5a8ffd501f6e1a81bdd49",
-  "sizeBytes": 25743,
-  "publishedAtUtc": "2026-12-04T23:13:18Z",
-  "notes": "Motor inicial de música online"
+  "sha256": "614d0fbd18de40c1c05f56aa88542306a738a353337265aaad45cccfedd9e74f",
+  "sizeBytes": 29308,
+  "publishedAtUtc": "2026-12-05T03:15:22Z",
+  "notes": "Novos clientes, validacao de URL com fallback, cache do base.js e capa reserva"
 }
