@@ -1,18 +1,18 @@
 {
     "channel":  "dev",
     "packageName":  "com.naitan.explorer.debug",
-    "versionCode":  25,
-    "versionName":  "1.6.0-dev.6",
+    "versionCode":  26,
+    "versionName":  "1.6.0-dev.7",
     "minAndroidSdk":  30,
-    "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/dev-v1.6.0-6/naitan-explorer-dev-1.6.0-dev.6.apk",
-    "apkSizeBytes":  114882452,
-    "sha256":  "14d3b4f43ee7083e502bab3809a6eae1df137a804a3bbd5e42581421c810065a",
+    "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/dev-v1.6.0-7/naitan-explorer-dev-1.6.0-dev.7.apk",
+    "apkSizeBytes":  114884348,
+    "sha256":  "4ede72f7276dc433039b7bb9de1dfb13512cb2782ccce412313306fdeaa2c520",
     "publishedAt":  "2026-12-06",
     "changelog":  [
-                      "Reprodução automática com sugestões na Música Online: ao tocar um resultado da busca, o player já monta um mix contínuo; em playlists, recentes, favoritas e baixadas, novas sugestões entram automaticamente ao chegar perto do fim.",
-                      "Fila organizada em dois blocos (A seguir e Sugestões), com chave de Reprodução automática no topo das sugestões, opção Iniciar mix no menu das faixas e escolha de incluir ou não as sugestões ao salvar uma playlist.",
-                      "Tocar em seguida e Adicionar à fila agora ficam sempre antes das sugestões, e o modo Aleatório embaralha somente as músicas de A seguir.",
-                      "Visual renovado para o seletor No aparelho e Online na tela de Música, com botões em pílula mais limpos, espaçados e confortáveis.",
-                      "Reprodução online ainda mais estável em segundo plano e na troca automática de faixas."
+                      "Mix como padrão na Música Online: ao pesquisar e tocar uma música, o player abre a faixa escolhida e já monta o mix contínuo a partir dela.",
+                      "No aparelho e Música Online separados com cabeçalho limpo em uma linha, sem barra gigante nem troca de posição ao abrir o aparelho (com atalho discreto no menu de três pontos).",
+                      "Removido o filtro Vídeos da busca de Música Online.",
+                      "Playlists encontradas na busca agora mostram o total de músicas da playlist sem exibir visualizações.",
+                      "Agora é possível ativar a opção Ouvir offline já ao criar uma nova playlist ou ao salvar a fila como playlist."
                   ]
 }
