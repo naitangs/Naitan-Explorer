@@ -6,8 +6,8 @@
  * Naitan YTB Engine (MIT) - Configuracao e perfis de cliente InnerTube.
  */
 var ENGINE_META = {
-  engineVersion: 2026120500,
-  engineVersionName: "1.1.0",
+  engineVersion: 2026120501,
+  engineVersionName: "1.2.0",
   bridgeApi: 1
 };
 
@@ -101,6 +101,7 @@ var PLAYER_CLIENTS = [
 ];
 
 var RESOLVE_BUDGET_MS = 20000;
+var RADIO_MAX_DURATION_MS = 15 * 60 * 1000;
   // === 02-cipher.js ===
 /*
  * Naitan YTB Engine (MIT) - Decifragem dinamica de signatureCipher e parametro n via base.js em V8.
@@ -566,8 +567,11 @@ function parseQueueResponse(data) {
   } catch (e) {
     panel = null;
   }
+  if (!panel && data && data.continuationContents) {
+    panel = data.continuationContents.playlistPanelContinuation || null;
+  }
   if (!panel || !Array.isArray(panel.contents)) {
-    return { tracks: [] };
+    return { tracks: [], continuationToken: "" };
   }
   for (var i = 0; i < panel.contents.length; i++) {
     var node = panel.contents[i];
@@ -590,7 +594,16 @@ function parseQueueResponse(data) {
       thumbnailUrl: pickThumbnail(entry.thumbnail) || fallbackThumbnail(entry.videoId)
     });
   }
-  return { tracks: tracks };
+  return { tracks: tracks, continuationToken: panelContinuation(panel) };
+}
+
+function panelContinuation(panel) {
+  var list = panel.continuations || [];
+  for (var i = 0; i < list.length; i++) {
+    var d = list[i].nextRadioContinuationData || list[i].nextContinuationData;
+    if (d && d.continuation) return d.continuation;
+  }
+  return "";
 }
 
 function scoreFormat(fmt, qualityMode) {
@@ -668,10 +681,10 @@ function buildPlayerClientContext(profile) {
   return ctx;
 }
 
-function postInnerTubeMusic(endpoint, bodyObj) {
+function postInnerTubeMusic(endpoint, bodyObj, query) {
   var raw = nativeHttp(
     "POST",
-    "https://music.youtube.com/youtubei/v1/" + endpoint + "?prettyPrint=false",
+    "https://music.youtube.com/youtubei/v1/" + endpoint + "?prettyPrint=false" + (query || ""),
     {
       "Content-Type": "application/json",
       "User-Agent": SEARCH_CLIENT.userAgent,
@@ -732,26 +745,43 @@ function actionSearch(params) {
 function actionLoadQueue(params) {
   var videoId = String((params && params.videoId) || "").trim();
   var playlistId = String((params && params.playlistId) || "").trim();
+  var token = String((params && params.continuationToken) || "").trim();
+  var excludeIds = (params && params.excludeIds) || [];
   if (!playlistId && videoId) {
     playlistId = "RDAMVM" + videoId;
   }
-  if (!playlistId && !videoId) {
+  if (!playlistId) {
     return { ok: false, error: "videoId ou playlistId obrigatorio" };
   }
+  var isRadio = playlistId.indexOf("RD") === 0;
   var payload = {
     context: buildSearchClientContext(),
     isAudioOnly: true,
-    enablePersistentPlaylistPanel: true
+    enablePersistentPlaylistPanel: true,
+    playlistId: playlistId
   };
-  if (videoId) payload.videoId = videoId;
-  if (playlistId) payload.playlistId = playlistId;
+  var query = "";
+  if (token) {
+    query = "&ctoken=" + encodeURIComponent(token) + "&continuation=" + encodeURIComponent(token) + "&type=next";
+  } else if (videoId) {
+    payload.videoId = videoId;
+  }
 
-  var json = postInnerTubeMusic("next", payload);
-  var parsed = parseQueueResponse(json);
+  var parsed = parseQueueResponse(postInnerTubeMusic("next", payload, query));
+  var seen = {};
+  for (var i = 0; i < excludeIds.length; i++) seen[excludeIds[i]] = true;
+  var tracks = parsed.tracks.filter(function (t) {
+    if (seen[t.videoId]) return false;
+    // Radio: descarta lives (sem duracao) e itens muito longos
+    if (isRadio && (t.durationMs <= 0 || t.durationMs > RADIO_MAX_DURATION_MS)) return false;
+    seen[t.videoId] = true;
+    return true;
+  });
   return {
     ok: true,
     playlistId: playlistId,
-    tracks: parsed.tracks
+    tracks: tracks,
+    continuationToken: parsed.continuationToken
   };
 }
 
