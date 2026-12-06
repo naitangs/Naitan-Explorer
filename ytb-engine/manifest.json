@@ -1,10 +1,10 @@
 {
-    "engineVersion":  2026120501,
-    "engineVersionName":  "1.2.0",
+    "engineVersion":  2026120601,
+    "engineVersionName":  "1.2.1",
     "minBridgeApi":  1,
     "bundleUrl":  "https://raw.githubusercontent.com/naitangs/Naitan-Explorer/main/ytb-engine/ytb-engine.bundle.js",
-    "sha256":  "cd1e4ce8863c67918d1b5da0c91f5454e004b211e69c18eed3840a423ba38637",
-    "sizeBytes":  30568,
-    "publishedAtUtc":  "2026-12-06T03:00:37Z",
-    "notes":  "Mix com continuacao (loadQueue com continuationToken e excludeIds) e filtro de lives, repetidas e itens longos"
+    "sha256":  "96ca19c06e167e355c48f372fad0c1b0f45bbcabf4d9202f63922326fd058b55",
+    "sizeBytes":  37224,
+    "publishedAtUtc":  "2026-12-06T03:42:50Z",
+    "notes":  "Busca de playlists com contagem de musicas e mix com continuacao"
 }
