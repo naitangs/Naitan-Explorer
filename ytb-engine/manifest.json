@@ -1,10 +1,10 @@
 {
-  "engineVersion": 2026120500,
-  "engineVersionName": "1.1.0",
-  "minBridgeApi": 1,
-  "bundleUrl": "https://raw.githubusercontent.com/naitangs/Naitan-Explorer/main/ytb-engine/ytb-engine.bundle.js",
-  "sha256": "614d0fbd18de40c1c05f56aa88542306a738a353337265aaad45cccfedd9e74f",
-  "sizeBytes": 29308,
-  "publishedAtUtc": "2026-12-05T03:15:22Z",
-  "notes": "Novos clientes, validacao de URL com fallback, cache do base.js e capa reserva"
+    "engineVersion":  2026120501,
+    "engineVersionName":  "1.2.0",
+    "minBridgeApi":  1,
+    "bundleUrl":  "https://raw.githubusercontent.com/naitangs/Naitan-Explorer/main/ytb-engine/ytb-engine.bundle.js",
+    "sha256":  "cd1e4ce8863c67918d1b5da0c91f5454e004b211e69c18eed3840a423ba38637",
+    "sizeBytes":  30568,
+    "publishedAtUtc":  "2026-12-06T03:00:37Z",
+    "notes":  "Mix com continuacao (loadQueue com continuationToken e excludeIds) e filtro de lives, repetidas e itens longos"
 }
