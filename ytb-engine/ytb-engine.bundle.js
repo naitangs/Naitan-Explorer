@@ -6,8 +6,8 @@
  * Naitan YTB Engine (MIT) - Configuracao e perfis de cliente InnerTube.
  */
 var ENGINE_META = {
-  engineVersion: 2026120501,
-  engineVersionName: "1.2.0",
+  engineVersion: 2026120601,
+  engineVersionName: "1.2.1",
   bridgeApi: 1
 };
 
@@ -20,9 +20,17 @@ var SEARCH_CLIENT = {
   userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36"
 };
 
+var WEB_SEARCH_CLIENT = {
+  clientName: "WEB",
+  clientVersion: "2.20250317.01.00",
+  hl: "pt",
+  gl: "BR",
+  origin: "https://www.youtube.com",
+  userAgent: SEARCH_CLIENT.userAgent
+};
+
 var SEARCH_FILTERS = {
   SONGS: "EgWKAQIIAWoKEAkQBRAKEAMQBA==",
-  VIDEOS: "EgWKAQIQAWoKEAkQBRAKEAMQBA==",
   PLAYLISTS: "EgeKAQQoAEABagoQAxAEEAkQBRAK"
 };
 
@@ -449,6 +457,28 @@ function splitArtistAlbumDuration(runs) {
   };
 }
 
+function formatPlaylistTrackCount(rawText) {
+  var m = String(rawText || "").match(/([\d.,]+)/);
+  if (!m) return "";
+  var clean = m[1].replace(/[.,]+$/, "");
+  var n = parseInt(clean.replace(/\D/g, ""), 10);
+  if (!n || isNaN(n) || n <= 0) return "";
+  return n === 1 ? "1 música" : (clean + " músicas");
+}
+
+function stripViewsFromSubtitle(text) {
+  if (!text) return "";
+  var parts = String(text).split("•");
+  var kept = [];
+  for (var i = 0; i < parts.length; i++) {
+    var p = parts[i].trim();
+    if (!p) continue;
+    if (/visualiza|\bviews?\b/i.test(p)) continue;
+    kept.push(p);
+  }
+  return kept.join(" • ");
+}
+
 function parseSearchItem(renderer, filter) {
   if (!renderer) return null;
   var flexCols = renderer.flexColumns || [];
@@ -463,7 +493,7 @@ function parseSearchItem(renderer, filter) {
     var browseId = nav.browseEndpoint ? nav.browseEndpoint.browseId : "";
     if (!browseId) return null;
     var playlistId = browseId.indexOf("VL") === 0 ? browseId.slice(2) : browseId;
-    var subText = textFromRuns(subCol ? subCol.text : null).trim();
+    var subText = stripViewsFromSubtitle(textFromRuns(subCol ? subCol.text : null).trim());
     return {
       kind: "PLAYLIST",
       playlist: {
@@ -549,6 +579,142 @@ function parseSearchResponse(data, filter) {
 
   return {
     tracks: tracks,
+    playlists: playlists,
+    continuationToken: continuation
+  };
+}
+
+function pickWebSourcesThumb(sources) {
+  if (!Array.isArray(sources) || sources.length === 0) return "";
+  var best = sources[sources.length - 1];
+  return upgradeThumbnail(best && best.url ? best.url : "");
+}
+
+function parseWebLockupPlaylist(m) {
+  if (!m || !m.contentId) return null;
+  var isCollection = m.contentImage && m.contentImage.collectionThumbnailViewModel;
+  if (!isCollection && m.contentType !== "LOCKUP_CONTENT_TYPE_PLAYLIST") return null;
+
+  var playlistId = String(m.contentId || "").trim();
+  if (!playlistId) return null;
+
+  var metaVm = m.metadata && m.metadata.lockupMetadataViewModel;
+  var title = metaVm && metaVm.title && metaVm.title.content ? String(metaVm.title.content).trim() : "Playlist";
+
+  var primaryThumb = isCollection ? isCollection.primaryThumbnail : null;
+  var thumbVm = primaryThumb && primaryThumb.thumbnailViewModel;
+  var thumbUrl = thumbVm && thumbVm.image ? pickWebSourcesThumb(thumbVm.image.sources) : "";
+
+  var countLabel = "";
+  var overlays = thumbVm && Array.isArray(thumbVm.overlays) ? thumbVm.overlays : [];
+  for (var o = 0; o < overlays.length; o++) {
+    var badgeOverlay = overlays[o].thumbnailOverlayBadgeViewModel;
+    var badges = badgeOverlay && Array.isArray(badgeOverlay.thumbnailBadges) ? badgeOverlay.thumbnailBadges : [];
+    for (var b = 0; b < badges.length; b++) {
+      var bvm = badges[b].thumbnailBadgeViewModel;
+      if (bvm && bvm.text) {
+        countLabel = formatPlaylistTrackCount(bvm.text);
+        if (countLabel) break;
+      }
+    }
+    if (countLabel) break;
+  }
+
+  var author = "";
+  var rows = metaVm && metaVm.metadata && metaVm.metadata.contentMetadataViewModel
+    ? metaVm.metadata.contentMetadataViewModel.metadataRows || []
+    : [];
+  for (var r = 0; r < rows.length; r++) {
+    var row = rows[r];
+    var parts = row && Array.isArray(row.metadataParts) ? row.metadataParts : [];
+    for (var p = 0; p < parts.length; p++) {
+      var txt = parts[p] && parts[p].text && parts[p].text.content ? String(parts[p].text.content).trim() : "";
+      if (!txt) continue;
+      if (/^(playlist|mix|podcast)$/i.test(txt)) continue;
+      if (/visualiza|\bviews?\b/i.test(txt)) continue;
+      author = txt;
+      break;
+    }
+    if (author) break;
+  }
+
+  var subtitleParts = [];
+  if (author) subtitleParts.push(author);
+  if (countLabel) subtitleParts.push(countLabel);
+
+  return {
+    playlistId: playlistId,
+    title: title || "Playlist",
+    subtitle: subtitleParts.join(" • "),
+    thumbnailUrl: thumbUrl
+  };
+}
+
+function parseWebPlaylistRenderer(pr) {
+  if (!pr || !pr.playlistId) return null;
+  var title = textFromRuns(pr.title).trim() || "Playlist";
+  var thumbList = pr.thumbnails && pr.thumbnails[0] ? pr.thumbnails[0].thumbnails : null;
+  if (!thumbList && pr.thumbnail) thumbList = pr.thumbnail.thumbnails;
+  var thumbUrl = pickWebSourcesThumb(thumbList);
+  var countLabel = formatPlaylistTrackCount(textFromRuns(pr.videoCountText) || pr.videoCount || "");
+  var author = stripViewsFromSubtitle(textFromRuns(pr.shortBylineText || pr.longBylineText).trim());
+  var subtitleParts = [];
+  if (author) subtitleParts.push(author);
+  if (countLabel) subtitleParts.push(countLabel);
+  return {
+    playlistId: String(pr.playlistId).trim(),
+    title: title,
+    subtitle: subtitleParts.join(" • "),
+    thumbnailUrl: thumbUrl
+  };
+}
+
+function parseWebPlaylistSearchResponse(data) {
+  var playlists = [];
+  var continuation = "";
+  var sections = [];
+
+  try {
+    var primary = data.contents.twoColumnSearchResultsRenderer.primaryContents.sectionListRenderer.contents;
+    if (Array.isArray(primary)) sections = primary;
+  } catch (e) {
+    sections = [];
+  }
+
+  if (sections.length === 0 && data && Array.isArray(data.onResponseReceivedCommands)) {
+    for (var c = 0; c < data.onResponseReceivedCommands.length; c++) {
+      var cmd = data.onResponseReceivedCommands[c];
+      if (cmd && cmd.appendContinuationItemsAction && Array.isArray(cmd.appendContinuationItemsAction.continuationItems)) {
+        sections = cmd.appendContinuationItemsAction.continuationItems;
+        break;
+      }
+    }
+  }
+
+  for (var s = 0; s < sections.length; s++) {
+    var sec = sections[s];
+    if (sec.continuationItemRenderer && sec.continuationItemRenderer.continuationEndpoint) {
+      var contCmd = sec.continuationItemRenderer.continuationEndpoint.continuationCommand;
+      if (!continuation && contCmd && contCmd.token) continuation = contCmd.token;
+      continue;
+    }
+    var list = sec.itemSectionRenderer && Array.isArray(sec.itemSectionRenderer.contents)
+      ? sec.itemSectionRenderer.contents
+      : [];
+    for (var i = 0; i < list.length; i++) {
+      var node = list[i];
+      var parsedPl = null;
+      if (node.lockupViewModel) {
+        parsedPl = parseWebLockupPlaylist(node.lockupViewModel);
+      } else if (node.playlistRenderer) {
+        parsedPl = parseWebPlaylistRenderer(node.playlistRenderer);
+      }
+      if (parsedPl) playlists.push(parsedPl);
+    }
+  }
+
+  return {
+    tracks: [],
     playlists: playlists,
     continuationToken: continuation
   };
@@ -711,6 +877,33 @@ function actionSearch(params) {
   var continuationToken = String((params && params.continuationToken) || "").trim();
   if (!query && !continuationToken) {
     return { ok: true, tracks: [], playlists: [], continuationToken: "" };
+  }
+
+  if (filter === "PLAYLISTS") {
+    var webBody = { context: { client: WEB_SEARCH_CLIENT } };
+    if (continuationToken) {
+      webBody.continuation = continuationToken;
+    } else {
+      webBody.query = query;
+      webBody.params = "EgIQAw==";
+    }
+    var webRaw = nativeHttp(
+      "POST",
+      "https://www.youtube.com/youtubei/v1/search?prettyPrint=false",
+      {
+        "Content-Type": "application/json",
+        "User-Agent": WEB_SEARCH_CLIENT.userAgent,
+        "Origin": WEB_SEARCH_CLIENT.origin
+      },
+      JSON.stringify(webBody)
+    );
+    var webParsed = parseWebPlaylistSearchResponse(JSON.parse(webRaw));
+    return {
+      ok: true,
+      tracks: [],
+      playlists: webParsed.playlists,
+      continuationToken: webParsed.continuationToken
+    };
   }
 
   var url = "https://music.youtube.com/youtubei/v1/search?prettyPrint=false";
