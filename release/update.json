@@ -1,12 +1,12 @@
 {
     "channel":  "release",
     "packageName":  "com.naitan.explorer",
-    "versionCode":  27,
+    "versionCode":  28,
     "versionName":  "1.6.0",
     "minAndroidSdk":  30,
     "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/v1.6.0/naitan-explorer-1.6.0.apk",
     "apkSizeBytes":  12331648,
-    "sha256":  "6a3fdca8a06b9c9d5963fec02ef205d7ab758003886bb2f2a05e6a1aa516940f",
+    "sha256":  "4120aa84977f23bda9c4e758af02b3bd34f3f919693f2111fe65877601b8fccb",
     "publishedAt":  "2026-12-06",
     "changelog":  [
                       "Player de Música Online integrado: pesquise músicas e playlists e ouça na hora sem anúncios.",
