@@ -1,17 +1,14 @@
 {
     "channel":  "dev",
     "packageName":  "com.naitan.explorer.debug",
-    "versionCode":  22,
-    "versionName":  "1.6.0-dev.3",
+    "versionCode":  23,
+    "versionName":  "1.6.0-dev.4",
     "minAndroidSdk":  30,
-    "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/dev-v1.6.0-3/naitan-explorer-dev-1.6.0-dev.3.apk",
-    "apkSizeBytes":  114537996,
-    "sha256":  "7114acc4fd72fadc5b57adb22e6a31352bc15fe81e82baf4c04d54572385b9c1",
+    "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/dev-v1.6.0-4/naitan-explorer-dev-1.6.0-dev.4.apk",
+    "apkSizeBytes":  114537992,
+    "sha256":  "539ecda5fc4d244be1dae83ccac7f11f59385b4fda449ebfa2ae5590d5c9c24c",
     "publishedAt":  "2026-12-05",
     "changelog":  [
-                      "Atualização automática na Música Online: ao abrir o aplicativo, ele verifica sozinho se há uma versão mais nova para buscar e tocar músicas, mantendo tudo atualizado sem precisar mexer em nada.",
-                      "Troca de músicas mais estável: corrigido o problema em que o player parava sozinho ao passar para a próxima faixa na fila online.",
-                      "Barra de carregamento na música online: a barra de tempo do player agora mostra em outra cor o quanto da música já foi carregado.",
-                      "Downloads mais seguros um por vez: as músicas agora são baixadas uma por vez, com pausa de 10 segundos entre um download e outro."
+                      "Corrigido erro ao baixar músicas que acabaram de tocar: agora o download reaproveita o áudio já carregado e salva na hora sem dar falha."
                   ]
 }
