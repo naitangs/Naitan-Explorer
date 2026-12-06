@@ -1,7 +1,15 @@
 {
     "schemaVersion":  1,
-    "updatedAt":  "2026-12-01",
+    "updatedAt":  "2026-12-06",
     "entries":  [
+                    {
+                        "file":  "2026-12-06-v1.6.0.md",
+                        "versao":  "1.6.0",
+                        "data":  "2026-12-06",
+                        "titulo":  "Player de Música Online com Mix contínuo, Playlists e Modo Offline",
+                        "resumo":  "Ouça músicas online sem anúncios, crie playlists com modo offline, aproveite o Mix automático e veja a tela de Música mais limpa.",
+                        "canal":  "release"
+                    },
                     {
                         "file":  "2026-12-01-v1.5.0.md",
                         "versao":  "1.5.0",
