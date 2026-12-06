@@ -1,17 +1,17 @@
 {
     "channel":  "dev",
     "packageName":  "com.naitan.explorer.debug",
-    "versionCode":  21,
-    "versionName":  "1.6.0-dev.2",
+    "versionCode":  22,
+    "versionName":  "1.6.0-dev.3",
     "minAndroidSdk":  30,
-    "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/dev-v1.6.0-2/naitan-explorer-dev-1.6.0-dev.2.apk",
-    "apkSizeBytes":  114421992,
-    "sha256":  "6ffdf3f320d1e016b0039d1f2a40ca7ef4d8d67dbf7537ed15ab92852e480915",
-    "publishedAt":  "2026-12-04",
+    "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/dev-v1.6.0-3/naitan-explorer-dev-1.6.0-dev.3.apk",
+    "apkSizeBytes":  114537996,
+    "sha256":  "7114acc4fd72fadc5b57adb22e6a31352bc15fe81e82baf4c04d54572385b9c1",
+    "publishedAt":  "2026-12-05",
     "changelog":  [
-                      "Favoritas agora também podem ser ouvidas offline: ative Ouvir offline na aba Favoritas e todas as suas músicas favoritas são salvas no celular (e as novas favoritas também).",
-                      "Corrigido o download que travava em 82%: as músicas agora terminam de baixar normalmente, sem ficar presas.",
-                      "Economia de internet: se a música já está tocando ou carregada, o download aproveita o que já foi recebido em vez de baixar tudo de novo.",
-                      "As imagens de capa agora ficam em uma pasta oculta dentro de cada pasta de músicas, deixando as pastas das playlists só com as músicas."
+                      "Atualização automática na Música Online: ao abrir o aplicativo, ele verifica sozinho se há uma versão mais nova para buscar e tocar músicas, mantendo tudo atualizado sem precisar mexer em nada.",
+                      "Troca de músicas mais estável: corrigido o problema em que o player parava sozinho ao passar para a próxima faixa na fila online.",
+                      "Barra de carregamento na música online: a barra de tempo do player agora mostra em outra cor o quanto da música já foi carregado.",
+                      "Downloads mais seguros um por vez: as músicas agora são baixadas uma por vez, com pausa de 10 segundos entre um download e outro."
                   ]
 }
