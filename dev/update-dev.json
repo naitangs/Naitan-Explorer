@@ -1,17 +1,18 @@
 {
     "channel":  "dev",
     "packageName":  "com.naitan.explorer.debug",
-    "versionCode":  24,
-    "versionName":  "1.6.0-dev.5",
+    "versionCode":  25,
+    "versionName":  "1.6.0-dev.6",
     "minAndroidSdk":  30,
-    "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/dev-v1.6.0-5/naitan-explorer-dev-1.6.0-dev.5.apk",
-    "apkSizeBytes":  114701836,
-    "sha256":  "88ec473a247278682798b9b7d54aebd639862aa0bfba57ca7e4bc9e216c332c9",
-    "publishedAt":  "2026-12-05",
+    "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/dev-v1.6.0-6/naitan-explorer-dev-1.6.0-dev.6.apk",
+    "apkSizeBytes":  114882452,
+    "sha256":  "14d3b4f43ee7083e502bab3809a6eae1df137a804a3bbd5e42581421c810065a",
+    "publishedAt":  "2026-12-06",
     "changelog":  [
-                      "Tela de Música reorganizada para caber mais faixas: cabeçalho que recolhe ao rolar, abas fixas, seletor compacto e barra de busca menor.",
-                      "Na aba Online e Recentes: botões Reproduzir tudo e Aleatório em toda a largura, destaque na faixa em reprodução, ícone discreto de música baixada e opção Limpar recentes com confirmação no menu.",
-                      "Na aba Pastas: capa da primeira música no card, nome em até duas linhas, detalhes no toque longo, plural correto e pastas de sistema ocultas por padrão com botão no fim da lista.",
-                      "Corrigido o nome do artista e a exibição das capas nas músicas baixadas, tanto na lista do aparelho quanto no player e na fila."
+                      "Reprodução automática com sugestões na Música Online: ao tocar um resultado da busca, o player já monta um mix contínuo; em playlists, recentes, favoritas e baixadas, novas sugestões entram automaticamente ao chegar perto do fim.",
+                      "Fila organizada em dois blocos (A seguir e Sugestões), com chave de Reprodução automática no topo das sugestões, opção Iniciar mix no menu das faixas e escolha de incluir ou não as sugestões ao salvar uma playlist.",
+                      "Tocar em seguida e Adicionar à fila agora ficam sempre antes das sugestões, e o modo Aleatório embaralha somente as músicas de A seguir.",
+                      "Visual renovado para o seletor No aparelho e Online na tela de Música, com botões em pílula mais limpos, espaçados e confortáveis.",
+                      "Reprodução online ainda mais estável em segundo plano e na troca automática de faixas."
                   ]
 }
