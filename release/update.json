@@ -1,25 +1,18 @@
 {
     "channel":  "release",
     "packageName":  "com.naitan.explorer",
-    "versionCode":  19,
-    "versionName":  "1.5.0",
+    "versionCode":  27,
+    "versionName":  "1.6.0",
     "minAndroidSdk":  30,
-    "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/v1.5.0/naitan-explorer-1.5.0.apk",
-    "apkSizeBytes":  11860168,
-    "sha256":  "e7cc9a876a786d5d74430251b3095b8dc221835d52f02a249b7d65957d19d311",
-    "publishedAt":  "2026-12-01",
+    "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/v1.6.0/naitan-explorer-1.6.0.apk",
+    "apkSizeBytes":  12331648,
+    "sha256":  "6a3fdca8a06b9c9d5963fec02ef205d7ab758003886bb2f2a05e6a1aa516940f",
+    "publishedAt":  "2026-12-06",
     "changelog":  [
-                      "ZIP com senha: agora fica mais claro colocar senha ao criar um arquivo ZIP (com botao de olho para ver ou esconder a senha) e abrir ou extrair arquivos protegidos.",
-                      "Lixeira isolada: a pasta da Lixeira saiu da raiz do aparelho para uma pasta separada, evitando aparecer em outros aplicativos quando pastas ocultas estao visiveis.",
-                      "Arquivos de apps mais completos: a tela inicial continua separada por aplicativo e, ao abrir um app, voce ve todos os arquivos dele com filtros por tipo e ordenacao.",
-                      "Pasta do WhatsApp mais limpa: ao abrir o WhatsApp em Arquivos de apps, aparecem apenas as midias uteis (imagens, videos, documentos e audios), sem backups internos nem figurinhas.",
-                      "Fila do player de musica mais fluida: a barra inferior da fila sobe e desce em um movimento continuo, sem engasgos no audio ao mudar a ordem das musicas e mostrando exatamente a proxima faixa que vai tocar.",
-                      "Botao Voltar no player de musica: ao arrastar o mini-player para cima e apertar Voltar, o player recolhe de volta para o mini-player na tela atual sem fechar as telas de tras.",
-                      "Propriedades da musica no player: o diagnostico do player mostra primeiro as informacoes principais da musica em linguagem simples e deixa os dados tecnicos recolhidos.",
-                      "Videos sem imagem do video anterior: os videos abrem primeiro em previa parada com botao Play (mantendo deslize lateral, lixeira e continuar onde parou ou comecar do inicio) e nao mostram mais quadros de um video anterior.",
-                      "Biblioteca sem piscar categoria anterior: ao sair de uma categoria da Biblioteca e abrir outra, a tela mostra o carregamento limpo sem exibir arquivos da categoria anterior.",
-                      "Compartilhar um ou varios APKs direto: nos Apps instalados, voce pode compartilhar um ou varios aplicativos de uma so vez sem salvar backup no aparelho; backups salvos vao por padrao para Backup/NAITAN_APPS.",
-                      "QR Code direto na mesma rede Wi-Fi: ao compartilhar um arquivo por QR Code, o app avisa sobre a necessidade de estar no mesmo Wi-Fi, cria o link direto automaticamente em segundo plano e encerra o envio quando o download termina ou a janela fecha.",
-                      "Notificacoes com emblema N: todas as notificacoes do aplicativo agora mostram o icone com a letra N na barra de status."
+                      "Player de Música Online integrado: pesquise músicas e playlists e ouça na hora sem anúncios.",
+                      "Mix contínuo e fila inteligente: ao tocar uma música da busca, o player monta automaticamente uma lista de sugestões em sequência, separando o que você escolheu (A seguir) das próximas sugestões, com botão de Reprodução automática e opção Iniciar mix no menu das faixas.",
+                      "Playlists e músicas para ouvir sem internet: crie playlists online, importe playlists por link, favorite músicas e ative Ouvir offline (já na criação da playlist, nos detalhes ou nas Favoritas) para baixar e ouvir na aba Baixadas.",
+                      "Tela de Música reorganizada e mais limpa: cabeçalho em uma linha que recolhe ao rolar, separação clara entre Música (no aparelho) e Música Online pelo menu de três pontos, abas fixas, destaque na música tocando e pasta do sistema oculta por padrão na aba Pastas.",
+                      "Capas e nomes dos artistas exibidos corretamente nas músicas baixadas, na fila e no player."
                   ]
 }
