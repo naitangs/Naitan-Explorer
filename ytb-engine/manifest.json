@@ -1,10 +1,10 @@
 {
-    "engineVersion":  2026120601,
-    "engineVersionName":  "1.2.1",
-    "minBridgeApi":  1,
-    "bundleUrl":  "https://raw.githubusercontent.com/naitangs/Naitan-Explorer/main/ytb-engine/ytb-engine.bundle.js",
-    "sha256":  "96ca19c06e167e355c48f372fad0c1b0f45bbcabf4d9202f63922326fd058b55",
-    "sizeBytes":  37224,
-    "publishedAtUtc":  "2026-12-06T03:42:50Z",
-    "notes":  "Busca de playlists com contagem de musicas e mix com continuacao"
+    "engineVersion": 2026120801,
+    "engineVersionName": "1.2.2",
+    "minBridgeApi": 1,
+    "bundleUrl": "https://raw.githubusercontent.com/naitangs/Naitan-Explorer/main/ytb-engine/ytb-engine.bundle.js",
+    "sha256": "3d1b1f77113ae65b21adc0d0e3f9f4ddfdd1b0483d12770295d3f21fbf14ca78",
+    "sizeBytes": 38225,
+    "publishedAtUtc": "2026-12-08T20:15:00Z",
+    "notes": "Para de insistir quando o YouTube pede verificacao anti-bot (BOT_CHECK)"
 }

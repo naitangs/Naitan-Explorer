@@ -6,8 +6,8 @@
  * Naitan YTB Engine (MIT) - Configuracao e perfis de cliente InnerTube.
  */
 var ENGINE_META = {
-  engineVersion: 2026120601,
-  engineVersionName: "1.2.1",
+  engineVersion: 2026120801,
+  engineVersionName: "1.2.2",
   bridgeApi: 1
 };
 
@@ -980,6 +980,26 @@ function actionLoadQueue(params) {
 
 var lastGoodClient = "";
 
+// Verificacao anti-bot vale para a sessao/rede inteira, nao para um video:
+// insistir so aumenta o numero de requisicoes recusadas.
+var BOT_CHECK_COOLDOWN_MS = 10 * 60 * 1000;
+var botCheckUntil = 0;
+
+function isBotCheck(message) {
+  return /LOGIN_REQUIRED.*(\bbot\b)/i.test(message);
+}
+
+function botCheckResult() {
+  var seconds = Math.ceil((botCheckUntil - Date.now()) / 1000);
+  return {
+    ok: false,
+    engineVersion: ENGINE_META.engineVersion,
+    code: "BOT_CHECK",
+    retryAfterSeconds: seconds,
+    error: "BOT_CHECK: o YouTube pediu verificacao anti-bot. Aguarde " + Math.ceil(seconds / 60) + " min."
+  };
+}
+
 function orderedClients(excluded) {
   var list = PLAYER_CLIENTS.filter(function (c) { return excluded.indexOf(c.key) < 0; });
   list.sort(function (x, y) {
@@ -1055,10 +1075,12 @@ function actionResolveStream(params) {
   if (!videoId) {
     return { ok: false, error: "videoId obrigatorio" };
   }
+  if (Date.now() < botCheckUntil) return botCheckResult();
   var excluded = (params && params.excludeClients) || [];
   var probe = !(params && params.probe === false);
   var startedAt = Date.now();
   var errors = [];
+  var botChecks = 0;
   var clients = orderedClients(excluded);
 
   for (var i = 0; i < clients.length; i++) {
@@ -1071,7 +1093,14 @@ function actionResolveStream(params) {
       lastGoodClient = clients[i].key;
       return { ok: true, engineVersion: ENGINE_META.engineVersion, stream: stream };
     } catch (e) {
-      errors.push(clients[i].key + ": " + String(e && e.message ? e.message : e));
+      var message = String(e && e.message ? e.message : e);
+      errors.push(clients[i].key + ": " + message);
+      // Dois clientes seguidos confirmam o bloqueio: para sem testar os demais.
+      botChecks = isBotCheck(message) ? botChecks + 1 : 0;
+      if (botChecks >= 2) {
+        botCheckUntil = Date.now() + BOT_CHECK_COOLDOWN_MS;
+        return botCheckResult();
+      }
     }
   }
 
