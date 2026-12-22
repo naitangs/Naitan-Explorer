@@ -1,18 +1,16 @@
 {
     "channel":  "release",
     "packageName":  "com.naitan.explorer",
-    "versionCode":  29,
-    "versionName":  "1.6.0",
+    "versionCode":  31,
+    "versionName":  "1.6.1",
     "minAndroidSdk":  30,
-    "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/v1.6.0/naitan-explorer-1.6.0.apk",
-    "apkSizeBytes":  12331648,
-    "sha256":  "545bd7824a555db3e8205c778f575bb3765649f2bacc08e28277c87d16d3e1f5",
-    "publishedAt":  "2026-12-06",
+    "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/v1.6.1/naitan-explorer-1.6.1.apk",
+    "apkSizeBytes":  12348032,
+    "sha256":  "e6446b0b809466ac535f7a1f2e2d8ae0d9c5daf494fe40e2914e9975273aa784",
+    "publishedAt":  "2026-12-22",
     "changelog":  [
-                      "Player de Música Online integrado: pesquise músicas e playlists e ouça na hora sem anúncios.",
-                      "Mix contínuo e fila inteligente: ao tocar uma música da busca, o player monta automaticamente uma lista de sugestões em sequência, separando o que você escolheu (A seguir) das próximas sugestões, com botão de Reprodução automática e opção Iniciar mix no menu das faixas.",
-                      "Playlists e músicas para ouvir sem internet: crie playlists online, importe playlists por link, favorite músicas e ative Ouvir offline (já na criação da playlist, nos detalhes ou nas Favoritas) para baixar e ouvir na aba Baixadas.",
-                      "Tela de Música reorganizada e mais limpa: cabeçalho em uma linha que recolhe ao rolar, separação clara entre Música (no aparelho) e Música Online pelo menu de três pontos, abas fixas, destaque na música tocando e pasta do sistema oculta por padrão na aba Pastas.",
-                      "Capas e nomes dos artistas exibidos corretamente nas músicas baixadas, na fila e no player."
+                      "As pastas do Explorador e de Duas janelas agora atualizam sozinhas na hora quando arquivos são criados, renomeados ou apagados por outros aplicativos.",
+                      "Ao voltar de outro aplicativo para o Naitan Explorer, a pasta aberta já aparece atualizada sem precisar sair e entrar de novo.",
+                      "Novo gesto de puxar para baixo nas pastas para atualizar a lista manualmente quando quiser."
                   ]
 }
