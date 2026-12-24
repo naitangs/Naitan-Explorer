@@ -1,16 +1,19 @@
 {
     "channel":  "release",
     "packageName":  "com.naitan.explorer",
-    "versionCode":  31,
-    "versionName":  "1.6.1",
+    "versionCode":  33,
+    "versionName":  "1.6.2",
     "minAndroidSdk":  30,
-    "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/v1.6.1/naitan-explorer-1.6.1.apk",
-    "apkSizeBytes":  12348032,
-    "sha256":  "e6446b0b809466ac535f7a1f2e2d8ae0d9c5daf494fe40e2914e9975273aa784",
-    "publishedAt":  "2026-12-22",
+    "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/v1.6.2/naitan-explorer-1.6.2.apk",
+    "apkSizeBytes":  12397184,
+    "sha256":  "13e64320eb7de32a533e16239ea9cfb9e619239f0a457c5f1de07d171321271e",
+    "publishedAt":  "2026-12-23",
     "changelog":  [
-                      "As pastas do Explorador e de Duas janelas agora atualizam sozinhas na hora quando arquivos são criados, renomeados ou apagados por outros aplicativos.",
-                      "Ao voltar de outro aplicativo para o Naitan Explorer, a pasta aberta já aparece atualizada sem precisar sair e entrar de novo.",
-                      "Novo gesto de puxar para baixo nas pastas para atualizar a lista manualmente quando quiser."
+                      "Busca de músicas online mais rápida e estável, sem travamentos ou demora para exibir os resultados.",
+                      "Agora é possível renomear playlists diretamente dentro da playlist aberta, atualizando também o nome da pasta offline no aparelho.",
+                      "Novo botão nas sugestões da fila para gerar novas sugestões de músicas na hora.",
+                      "Novo botão dentro do player para voltar direto para a tela inicial do Player Online.",
+                      "Na fila de reprodução, cada música agora mostra um botão rápido para adicionar à playlist e um ícone indicando quando ela já faz parte de alguma playlist.",
+                      "Downloads de atualizações do aplicativo agora lembram o progresso e continuam de onde pararam em vez de recomeçar do zero."
                   ]
 }

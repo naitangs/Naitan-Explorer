@@ -1,16 +1,19 @@
 {
     "channel":  "dev",
     "packageName":  "com.naitan.explorer.debug",
-    "versionCode":  30,
-    "versionName":  "1.6.1-dev.1",
+    "versionCode":  32,
+    "versionName":  "1.6.2-dev.1",
     "minAndroidSdk":  30,
-    "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/dev-v1.6.1-1/naitan-explorer-dev-1.6.1-dev.1.apk",
-    "apkSizeBytes":  114933500,
-    "sha256":  "cf8cf5d4ac0757e4a2a4fb0f094dea0bb917667fdf979f0b4ae25d55d82bfa23",
-    "publishedAt":  "2026-12-22",
+    "apkUrl":  "https://github.com/naitangs/Naitan-Explorer/releases/download/dev-v1.6.2-1/naitan-explorer-dev-1.6.2-dev.1.apk",
+    "apkSizeBytes":  115064576,
+    "sha256":  "f21973c12b0a8072a85b39c1093c6c394f01fe2c4d530e64e9760423b2b6611c",
+    "publishedAt":  "2026-12-23",
     "changelog":  [
-                      "As pastas do Explorador e de Duas janelas agora atualizam sozinhas na hora quando arquivos são criados, renomeados ou apagados por outros aplicativos.",
-                      "Ao voltar de outro aplicativo para o Naitan Explorer, a pasta aberta já aparece atualizada sem precisar sair e entrar de novo.",
-                      "Adicionado gesto de puxar para baixo nas pastas para atualizar a lista manualmente quando quiser."
+                      "Busca de músicas online mais rápida e estável, sem travamentos ou demora para exibir os resultados.",
+                      "Agora é possível renomear playlists diretamente dentro da playlist aberta, atualizando também o nome da pasta offline no aparelho.",
+                      "Novo botão nas sugestões da fila para gerar novas sugestões de músicas na hora.",
+                      "Novo botão dentro do player para voltar direto para a tela inicial do Player Online.",
+                      "Na fila de reprodução, cada música agora mostra um botão rápido para adicionar à playlist e um ícone indicando quando ela já faz parte de alguma playlist.",
+                      "Downloads de atualizações do aplicativo agora lembram o progresso e continuam de onde pararam em vez de recomeçar do zero."
                   ]
 }

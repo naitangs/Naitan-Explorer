@@ -1,7 +1,15 @@
 {
     "schemaVersion":  1,
-    "updatedAt":  "2026-12-22",
+    "updatedAt":  "2026-12-23",
     "entries":  [
+                    {
+                        "file":  "2026-12-23-v1.6.2.md",
+                        "versao":  "1.6.2",
+                        "data":  "2026-12-23",
+                        "titulo":  "Busca online mais rápida, melhorias em playlists e downloads retomáveis",
+                        "resumo":  "Busca mais rápida no Player Online, renomeio dentro da playlist aberta, novas sugestões na fila, atalho ao início online e downloads que continuam de onde pararam.",
+                        "canal":  "release"
+                    },
                     {
                         "file":  "2026-12-22-v1.6.1.md",
                         "versao":  "1.6.1",
